@@ -35,3 +35,12 @@ externalLinkChecker.cronExpression=0 0/15 3-6,18-23 * * ?
 The cron expression must be used to configure a scheduled task which launches `externalLinkCheckerService.checkBatch()`.
 
 You can ignore links by adding regexps using the `externalLinkCheckerService.addIgnorePattern(pattern)` method.
+
+You have to declare an Hibernate interceptor in `YourAppCoreCommonJpaConfig`:
+```
+        @Bean
+        public Interceptor hibernateInterceptor() {
+                return new ChainedInterceptor()
+                                .add(new ExternalLinkWrapperInterceptor());
+        }
+```
