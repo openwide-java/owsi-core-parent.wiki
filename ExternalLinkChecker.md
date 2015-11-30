@@ -1,5 +1,3 @@
-# External Link Checker
-
 ## About
 
 OWSI-Core has a service called the external link checker. It's used to check that external links stays valid.
