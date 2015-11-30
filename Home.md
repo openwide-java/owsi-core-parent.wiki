@@ -8,6 +8,7 @@
 
 * [[UIBootstrap]]
 * [[UIFontAwesome]]
+* [[UIIE8Support]] (TODO YRO)
 
 ## Modules
 
