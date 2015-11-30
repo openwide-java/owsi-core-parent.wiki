@@ -1,5 +1,3 @@
-# Hibernate Interceptors
-
 You can declare Spring managed Hibernate interceptors by adding an `hibernateInterceptor()` method in `YourAppCoreCommonJpaConfig`:
 
 ```java
