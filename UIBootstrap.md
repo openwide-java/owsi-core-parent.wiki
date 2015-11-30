@@ -9,8 +9,8 @@ We use Bootstrap 3 as our main source for UI components.
 ### Stylesheets
 
 The basic application comes with 2 stylesheets:
-* styles.less: the stylesheet for most of the UI
-* service.less: the stylesheet used for all the login process (sign in, forgot password...)
+* `styles.less`: the stylesheet for most of the UI
+* `service.less`: the stylesheet used for all the login process (sign in, forgot password...)
 
 ### Variables
 
