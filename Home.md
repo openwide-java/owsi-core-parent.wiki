@@ -4,6 +4,11 @@
 
 * [[QueryDSL]]
 
+## UI
+
+* [[UIBootstrap]]
+* [[UIFontAwesome]]
+
 ## Modules
 
 * [[ExternalLinkChecker]]
