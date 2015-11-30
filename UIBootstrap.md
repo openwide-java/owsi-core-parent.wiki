@@ -1,5 +1,3 @@
-# UI / Bootstrap
-
 We use Bootstrap 3 as our main source for UI components.
 
 ## Core
