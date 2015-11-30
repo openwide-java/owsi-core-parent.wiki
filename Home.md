@@ -3,6 +3,7 @@
 ## Howtos
 
 * [[QueryDSL]]
+* [[HibernateInterceptors]]
 
 ## UI
 
