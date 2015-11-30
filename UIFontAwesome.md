@@ -1,5 +1,3 @@
-# UI / Font Awesome
-
 We use Font Awesome as our main source for icons.
 
 Icon reference: http://fortawesome.github.io/Font-Awesome/icons/
