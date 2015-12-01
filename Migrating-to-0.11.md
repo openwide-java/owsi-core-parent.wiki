@@ -35,3 +35,49 @@ hibernate.implicit_naming_strategy=fr.openwide.core.jpa.hibernate.model.naming.I
 hibernate.physical_naming_strategy=fr.openwide.core.jpa.hibernate.model.naming.PostgreSQLPhysicalNamingStrategyImpl
 hibernate.id.new_generator_mappings=false
 ```
+
+Database
+===
+
+ * The hash generated for foreign key constraints name has changed. Therefore, you will probably end up with duplicate foreign keys. After checking that this is effectively the case, you can use the following query to generate a cleanup script:
+```sql
+SELECT
+	'ALTER TABLE ' || pclsc.relname || ' DROP CONSTRAINT ' || pc.conname || ';'
+FROM 
+    (
+    SELECT
+         connamespace,conname, unnest(conkey) as "conkey", unnest(confkey)
+          as "confkey" , conrelid, confrelid, contype
+     FROM
+        pg_constraint
+    ) pc
+    JOIN pg_namespace pn ON pc.connamespace = pn.oid
+    -- and pn.nspname = 'panmydesk4400'
+    JOIN pg_class pclsc ON pc.conrelid = pclsc.oid
+    JOIN pg_class pclsp ON      pc.confrelid = pclsp.oid
+    JOIN pg_attribute pac ON pc.conkey = pac.attnum    and pac.attrelid =       pclsc.oid
+    JOIN pg_attribute pap ON pc.confkey = pap.attnum and pap.attrelid = pclsp.oid
+WHERE pc.conname ilike 'fk\_%' or pc.conname ilike '%_fkey'
+ORDER BY pclsc.relname;
+```
+ * If the application is old, you might even have a third naming scheme which you can detect with the following query:
+```sql
+SELECT
+	'ALTER TABLE ' || pclsc.relname || ' DROP CONSTRAINT ' || pc.conname || ';'
+FROM 
+    (
+    SELECT
+         connamespace,conname, unnest(conkey) as "conkey", unnest(confkey)
+          as "confkey" , conrelid, confrelid, contype
+     FROM
+        pg_constraint
+    ) pc
+    JOIN pg_namespace pn ON pc.connamespace = pn.oid
+    -- and pn.nspname = 'panmydesk4400'
+    JOIN pg_class pclsc ON pc.conrelid = pclsc.oid
+    JOIN pg_class pclsp ON      pc.confrelid = pclsp.oid
+    JOIN pg_attribute pac ON pc.conkey = pac.attnum    and pac.attrelid =       pclsc.oid
+    JOIN pg_attribute pap ON pc.confkey = pap.attnum and pap.attrelid = pclsp.oid
+WHERE char_length(pc.conname) = 18 and pc.conname ilike 'fk%'
+ORDER BY pclsc.relname;
+```
