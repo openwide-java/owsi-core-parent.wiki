@@ -3,7 +3,9 @@
 ## Howtos
 
 * [[QueryDSL]]
-* [[HibernateInterceptors]]
+* Hibernate
+ * [[HibernateMappings]]
+ * [[HibernateInterceptors]]
 * [[Migrating to 0.11]]
 * [[Cronjobs]]
 
