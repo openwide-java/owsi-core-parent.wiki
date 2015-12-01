@@ -9,6 +9,11 @@ Hibernate
  * You may run into an issue if you've got PostgreSQL indexes on computed expressions. You'll need to remove them until HHH-10191 has been solved.
  * When using `javax.persistence.Index` with Hibernate, now the column names in columnList are *really* column names, not some mix-up of physical and logical names: if you had written myEmbeddable.myProperty_id, it becomes myEmbeddable_myProperty_id (or whatever name your column has)
 
+Hibernate Search & Lucene
+===
+
+ * Lucene has been upgraded. Your will have to wipe clean your indexes and reindex everything.
+
 Configuration
 ===
 
