@@ -14,6 +14,11 @@ Hibernate Search & Lucene
 
  * Lucene has been upgraded. Your will have to wipe clean your indexes and reindex everything.
 
+Wicket
+===
+
+ * You no longer need to depend on `fr.openwide.core.components:000-owsi-core-component-wicket-override`. Plus, it will probably harm to do so. Just remove this dependency.
+
 Configuration
 ===
 
