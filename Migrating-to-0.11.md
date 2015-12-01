@@ -1,6 +1,11 @@
 QueryDsl
 ====
-
+ * the root package has changed
+ * the general logic is now `query.select(...).from(...).fetch()`
+  * `count()` -> `fetchCount()`
+  * `uniqueResult()` -> `fetchOne()`
+  * `singleResult()` -> `fetchFirst()`
+  * `fetch().fetchAll()` -> `fetchJoin().fetchAll()`
  * `query.map(keyExpression, valueExpression)` becomes `query.select(GroupBy.groupBy(key).as(value))`
 
 Hibernate
@@ -11,7 +16,8 @@ Hibernate
 
 Hibernate Search & Lucene
 ===
-
+ * `Sort.STRING` is now `Sort.Type.STRING`
+ * Dates are now stored as `Long` so you need to sort them using `Sort.Type.LONG`
  * Lucene has been upgraded. You will have to wipe clean your indexes and reindex everything.
 
 Wicket
