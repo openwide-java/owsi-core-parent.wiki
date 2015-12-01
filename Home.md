@@ -4,7 +4,7 @@
 
 * [[QueryDSL]]
 * [[HibernateInterceptors]]
-* [[Migrate_0.10_0.11]]
+* [[Migrating to 0.11]]
 
 ## UI
 
