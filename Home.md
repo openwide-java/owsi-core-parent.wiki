@@ -5,6 +5,7 @@
 * [[QueryDSL]]
 * [[HibernateInterceptors]]
 * [[Migrating to 0.11]]
+* [[Cronjobs]]
 
 ## UI
 
@@ -14,4 +15,5 @@
 
 ## Modules
 
+* [[TaskExecutor]]
 * [[ExternalLinkChecker]]
