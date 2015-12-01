@@ -25,9 +25,17 @@ Wicket
 
  * You no longer need to depend on `fr.openwide.core.components:000-owsi-core-component-wicket-override`. Plus, it will probably harm to do so. Just remove this dependency.
 
+Spring & Spring Security
+===
+
+ * in `security-http`, `use-expressions` is now `true` by default. Thus, you have to use expressions like `hasRole('xxx')` and `permitAll` or define it explicitely to `false`. Be careful that the error is triggered only when you effectively access a secured page.
+ * change the -4.0.xsd schema to -4.2.xsd (Spring namespaces)
+ * change -3.2.xsd schema to -4.0.xsd (Spring Security namespaces) - obviously, you need to follow the order
+
 Configuration
 ===
 
+ * Replace `org.hibernate.type.StringClobType` mentions by `fr.openwide.core.jpa.hibernate.usertype.StringClobType` or better `TypeDefinitions.STRING_CLOB`
  * Replace this : `hibernate.search.analyzer=org.hibernate.search.util.impl.PassThroughAnalyzer` with this `hibernate.search.analyzer=org.apache.lucene.analysis.core.KeywordAnalyzer`
  * The content of configuration-private.properties should be:
 ```
