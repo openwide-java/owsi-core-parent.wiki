@@ -11,9 +11,11 @@
 
 ## Best practices
 
+* [[URLAndParameterExtraction]]
 * [[Predicate]]
 * [[Renderer]]
 * [[SearchQuery]]
+* [[Portfolio]]
 
 ## UI
 
