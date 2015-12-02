@@ -13,6 +13,7 @@
 
 * [[Predicate]]
 * [[Renderer]]
+* [[SearchQuery]]
 
 ## UI
 
