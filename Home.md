@@ -9,6 +9,11 @@
 * [[Migrating to 0.11]]
 * [[Cronjobs]]
 
+## Best practices
+
+* [[Predicate]]
+* [[Renderer]]
+
 ## UI
 
 * [[UIBootstrap]]
@@ -17,5 +22,6 @@
 
 ## Modules
 
+* [[Notifications]]
 * [[TaskExecutor]]
 * [[ExternalLinkChecker]]
