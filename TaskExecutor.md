@@ -23,7 +23,7 @@ The task manager can be configured with the following properties:
 * `task.queues.config.<queueId>.threads`: number of execution threads for the given queue (by default 1)
 * `task.stop.timeout`: timeout of a task: the task is stopped if its execution lasts longer than the timeout
 
-## Queue a task
+## Queueing a task
 
 A task extends `AbstractTask`. It's going to be serialized as JSON (using Jackson) in order to be persisted.
 
