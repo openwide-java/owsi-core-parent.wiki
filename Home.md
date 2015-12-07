@@ -12,6 +12,7 @@
 ## Best practices
 
 * [[URLAndParameterExtraction]]
+* [[Assertion]]
 * [[Predicate]]
 * [[Renderer]]
 * [[SearchQuery]]
