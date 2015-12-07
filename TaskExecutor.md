@@ -25,11 +25,11 @@ The task manager can be configured with the following properties:
 
 ## Queue a task
 
-A task implements `AbstractTask`. It's going to be serialized as JSON (using Jackson) to be persisted.
+A task extends `AbstractTask`. It's going to be serialized as JSON (using Jackson) in order to be persisted.
 
-A task has a name and a type.
+A task has a name (for identification by a human beand a type.
 
-You can define the queue used by implementing the `selectQueue()` method. It allows you to choose a different queue depending on the parameters passed (e.g. selecting a different queue depending on how many items you have to export).
+You can define the queue used by implementing the `selectQueue()` method. It allows you to choose a different queue depending on the parameters passed (e.g. selecting a different queue based on the task type, or based on how many items you have to export).
 
 It's quite easy to submit a new task:
 ```java
@@ -39,7 +39,7 @@ queuedTaskHolderService.submit(task);
 
 ## Inside a task
 
-
+TODO GSM
 
 ## Console
 
