@@ -20,6 +20,18 @@ The status of the link is available in the `ExternalLinkWrapper`. A link is cons
 
 ## Usage
 
+### Maven
+
+Starting with OWSI-Core 0.11, ExternalLinkChecker has its own Maven module:
+```xml
+<dependency>
+    <groupId>fr.openwide.core.components</groupId>
+    <artifactId>owsi-core-component-jpa-externallinkchecker</artifactId>
+    <version>${project.version}</version>
+</dependency>
+```
+### Configuration
+
 The configuration is as follows:
 ```
 externalLinkChecker.timeout=30000
