@@ -2,6 +2,7 @@
 
 ## Howtos
 
+* [[Code processors]]
 * [[QueryDSL]]
 * Hibernate
  * [[HibernateMappings]]
