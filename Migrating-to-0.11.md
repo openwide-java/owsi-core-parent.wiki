@@ -1,5 +1,10 @@
-Bindings & code processors
+Tools
 ===
+
+## Java
+Use JDK8. Earlier versions won't work.
+
+## Bindings & code processors
 You may have trouble with your bindings. Know that:
 
  1. QueryDSL completely revamped its bindings; you should delete them completely and regenerate them. It might be easier to first override the binding generation in your project (TODO YRO : detail how), and only them attempt migrating to OWSI-Core 0.11.
