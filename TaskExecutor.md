@@ -18,7 +18,7 @@ public class YourAppTaskManagementConfig extends AbstractTaskManagementConfig {
 }
 ```
 
-The task manager can be configured with the following directives:
+The task manager can be configured with the following properties:
 * `task.startMode`: auto or manual: define if the task manager is started automatically at application startup
 * `task.queues.config.<queueId>.threads`: number of execution threads for the given queue (by default 1)
 * `task.stop.timeout`: timeout of a task: the task is stopped if it lasts longer than the timeout
