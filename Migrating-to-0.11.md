@@ -21,6 +21,30 @@ External changes (libraries)
   * `singleResult()` -> `fetchFirst()`
   * `fetch().fetchAll()` -> `fetchJoin().fetchAll()`
  * `query.map(keyExpression, valueExpression)` becomes `query.select(GroupBy.groupBy(key).as(value))`
+ * Be careful with `mapExpression.containsKey`. From QueryDSL 4 on (maybe before?), QueryDSL will *not* create a subquery, but instead will try doing a join in the main query, with mixed results (especially considering that Hibernate is notoriously buggy when it comes to cross-joins mixed with left/right/inner joins). To be safe, do not do this:
+```java
+new JPAQuery<MyEntity>(getEntityManager())
+.select(qMyEntity)
+.from(qMyEntity)
+.from(qMyOtherEntity)
+.where(qMyOtherEntity.mapProperty.containsKey(qMyEntity))
+.orderBy(qMyEntity.id.asc())
+.fetch();
+```
+But instead do this:
+```java
+new JPAQuery<MyEntity>(getEntityManager())
+.select(qMyEntity)
+.from(qMyEntity)
+.where(
+		JPAExpressions.selectOne()
+		.from(qMyOtherEntity)
+		.where(qMyOtherEntity.mapProperty.containsKey(qMyEntity))
+		.exists()
+)
+.orderBy(qMyEntity.id.asc())
+.fetch();
+```
 
 ## Hibernate
 
