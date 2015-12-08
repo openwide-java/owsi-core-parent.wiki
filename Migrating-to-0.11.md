@@ -10,8 +10,10 @@ You may have trouble with your bindings. Know that:
  1. QueryDSL completely revamped its bindings; you should delete them completely and regenerate them. It might be easier to first override the binding generation in your project (TODO YRO : detail how), and only them attempt migrating to OWSI-Core 0.11.
  2. [[This page|Code processors]] might help you if you encounter errors when generating bindings.
 
-QueryDsl
-====
+External changes (libraries)
+===
+
+## QueryDsl
  * the root package has changed
  * the general logic is now `query.select(...).from(...).fetch()`
   * `count()` -> `fetchCount()`
@@ -20,27 +22,23 @@ QueryDsl
   * `fetch().fetchAll()` -> `fetchJoin().fetchAll()`
  * `query.map(keyExpression, valueExpression)` becomes `query.select(GroupBy.groupBy(key).as(value))`
 
-Hibernate
-===
+## Hibernate
 
  * You may run into an issue if you've got PostgreSQL indexes on computed expressions. You'll need to remove them until [HHH-10191](https://hibernate.atlassian.net/browse/HHH-10191) has been solved.
  * When using `javax.persistence.Index` with Hibernate, now the column names in columnList are *really* column names, not some mix-up of physical and logical names: if you had written myEmbeddable.myProperty_id, it becomes myEmbeddable_myProperty_id (or whatever name your column has)
 
-Hibernate Search & Lucene
-===
+## Hibernate Search & Lucene
  * `Sort.STRING` is now `Sort.Type.STRING`
  * Dates are now stored as `Long` so you need to sort them using `Sort.Type.LONG`
- * Lucene has been upgraded. You will have to wipe clean your indexes and reindex everything.
+ * Lucene has been upgraded. You will have to wipe clean your indexes and reindex everything
 
-Wicket
-===
+## Wicket
 
  * You no longer need to depend on `fr.openwide.core.components:000-owsi-core-component-wicket-override`. Plus, it will probably harm to do so. Just remove this dependency.
  * `StringResourceModel` now has a fluid API: you should use `setModel`, `setParameters` and `setDefaultValue`
  * you need to look for `href=""` in the code (especially on modals links): the click event is not blocked by Wicket anymore
 
-Spring & Spring Security
-===
+## Spring & Spring Security
 
  * in `security-http`, `use-expressions` is now `true` by default. Thus, you have to use expressions like `hasRole('xxx')` and `permitAll` or define it explicitely to `false`. Be careful that the error is triggered only when you effectively access a secured page.
  * change the `-4.0.xsd` schema to `-4.2.xsd` (Spring namespaces)
@@ -49,6 +47,64 @@ Spring & Spring Security
 ```xml
 <security:headers disabled="true"/>
 <security:csrf disabled="true"/>
+```
+
+Internal changes
+===
+
+## Properties
+
+Replace <code>ParameterServiceImpl</code> and <code>MyApplicationConfigurer</code> by <code>PropertyId</code> and <code>PropertyService</code> from OWSI-Core.
+
+**Basic immutable property**
+```java
+public static final ImmutablePropertyId<String> MAINTENANCE_URL = new ImmutablePropertyId<>("maintenance.url");
+```
+```java
+propertyService.registerString(MAINTENANCE_URL);
+```
+**Immutable property with custom converter/function**
+```java
+public static final ImmutablePropertyId<Date> DATE_PICKER_RANGE_MAX_DATE = new ImmutablePropertyId<>("datePicker.range.max.yearsFromNow");
+```
+```java
+propertyService.registerImmutable(DATE_PICKER_RANGE_MAX_DATE, new Function<String, Date>() {
+	@Override
+	public Date apply(String input) {
+		Integer years = Ints.stringConverter().convert(input);
+		if (years == null) {
+			return null;
+		}
+		return DateUtils.truncate(
+				DateUtils.addYears(new Date(), years),
+				Calendar.DAY_OF_MONTH
+		);
+	}
+});
+```
+**Mutable property with dynamic key with default value**
+```java
+public static final MutablePropertyIdTemplate<Boolean> DATA_UPGRADE_DONE_TEMPLATE = new MutablePropertyIdTemplate<>("dataUpgrade.%1s");
+public static final MutablePropertyId<Boolean> dataUpgrade(IDataUpgrade dataUpgrade) {
+	return DATA_UPGRADE_DONE_TEMPLATE.create(dataUpgrade.getName());
+}
+```
+```java
+propertyService.registerBoolean(DATA_UPGRADE_DONE_TEMPLATE, false);
+```
+**Property - enum**
+```java
+public static final ImmutablePropertyId<Environment> ENVIRONMENT = new ImmutablePropertyId<Environment>("environment");
+```
+```java
+propertyService.registerEnum(ENVIRONMENT, Environment.class, Environment.production);
+```
+**Property - collection**
+```java
+public static final ImmutablePropertyId<List<MediaType>> FICHIER_PIECE_JOINTE_MEDIA_TYPES = new ImmutablePropertyId<>("fichier.pieceJointe.mediaTypes");
+```
+```java
+propertyService.register(FICHIER_PIECE_JOINTE_MEDIA_TYPES, new StringCollectionConverter<>(Enums.stringConverter(MediaType.class), Suppliers2.<MediaType>arrayList()));
 ```
 
 Configuration
@@ -109,57 +165,3 @@ WHERE char_length(pc.conname) = 18 and pc.conname ilike 'fk%'
 ORDER BY pclsc.relname;
 ```
 
-Property
-===
-Replace <code>ParameterServiceImpl</code> and <code>MyApplicationConfigurer</code> by <code>PropertyId</code> and <code>PropertyService</code> from OWSI-Core.
-
-**Basic immutable property**
-```java
-public static final ImmutablePropertyId<String> MAINTENANCE_URL = new ImmutablePropertyId<>("maintenance.url");
-```
-```java
-propertyService.registerString(MAINTENANCE_URL);
-```
-**Immutable property with custom converter/function**
-```java
-public static final ImmutablePropertyId<Date> DATE_PICKER_RANGE_MAX_DATE = new ImmutablePropertyId<>("datePicker.range.max.yearsFromNow");
-```
-```java
-propertyService.registerImmutable(DATE_PICKER_RANGE_MAX_DATE, new Function<String, Date>() {
-	@Override
-	public Date apply(String input) {
-		Integer years = Ints.stringConverter().convert(input);
-		if (years == null) {
-			return null;
-		}
-		return DateUtils.truncate(
-				DateUtils.addYears(new Date(), years),
-				Calendar.DAY_OF_MONTH
-		);
-	}
-});
-```
-**Mutable property with dynamic key with default value**
-```java
-public static final MutablePropertyIdTemplate<Boolean> DATA_UPGRADE_DONE_TEMPLATE = new MutablePropertyIdTemplate<>("dataUpgrade.%1s");
-public static final MutablePropertyId<Boolean> dataUpgrade(IDataUpgrade dataUpgrade) {
-	return DATA_UPGRADE_DONE_TEMPLATE.create(dataUpgrade.getName());
-}
-```
-```java
-propertyService.registerBoolean(DATA_UPGRADE_DONE_TEMPLATE, false);
-```
-**Property - enum**
-```java
-public static final ImmutablePropertyId<Environment> ENVIRONMENT = new ImmutablePropertyId<Environment>("environment");
-```
-```java
-propertyService.registerEnum(ENVIRONMENT, Environment.class, Environment.production);
-```
-**Property - collection**
-```java
-public static final ImmutablePropertyId<List<MediaType>> FICHIER_PIECE_JOINTE_MEDIA_TYPES = new ImmutablePropertyId<>("fichier.pieceJointe.mediaTypes");
-```
-```java
-propertyService.register(FICHIER_PIECE_JOINTE_MEDIA_TYPES, new StringCollectionConverter<>(Enums.stringConverter(MediaType.class), Suppliers2.<MediaType>arrayList()));
-```
