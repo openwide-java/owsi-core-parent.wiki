@@ -28,7 +28,7 @@ External changes (libraries)
  * When using `javax.persistence.Index` with Hibernate, now the column names in columnList are *really* column names, not some mix-up of physical and logical names: if you had written myEmbeddable.myProperty_id, it becomes myEmbeddable_myProperty_id (or whatever name your column has)
 
 ## Hibernate Search & Lucene
- * `Sort.STRING` is now `Sort.Type.STRING`
+ * `SortField.STRING` is now `SortField.Type.STRING`
  * Dates are now stored as `Long` so you need to sort them using `Sort.Type.LONG`
  * Lucene has been upgraded. You will have to wipe clean your indexes and reindex everything
  * The use of Lucene's `TokenStream` is now more safeguarded; this may lead to exceptions where you were not using it properly. Make sure that:
