@@ -56,6 +56,10 @@ External changes (libraries)
 Internal changes
 ===
 
+## External link checker
+
+The external link checker now has its own Maven module. See https://github.com/openwide-java/owsi-core-parent/wiki/ExternalLinkChecker if you use it in your app.
+
 ## Properties
 
 Replace <code>ParameterServiceImpl</code> and <code>MyApplicationConfigurer</code> by <code>PropertyId</code> and <code>PropertyService</code> from OWSI-Core.
