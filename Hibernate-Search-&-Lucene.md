@@ -6,8 +6,8 @@ TODO:
 ## Sorting
 
 Sorting behavior depends on the data type:
-* to sort by id, it's necessary to add an additional field: sorting using the id field directly doesn't work anymore in recent versions of Hibernate Search
-* to sort by string, you should define an additional field with the TEXT_SORT analyzer:
+* to sort by `id`, it's necessary to add an additional field: sorting using the `id` field directly doesn't work anymore in recent versions of Hibernate Search
+* to sort by string, you should define an additional field with the `TEXT_SORT` analyzer:
 ```java
 	@Column
 	@Fields({
