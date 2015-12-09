@@ -7,6 +7,7 @@
 * Hibernate
  * [[HibernateMappings]]
  * [[HibernateInterceptors]]
+* [[Hibernate Search & Lucene]]
 * [[Migrating to 0.11]]
 * [[Cronjobs]]
 
