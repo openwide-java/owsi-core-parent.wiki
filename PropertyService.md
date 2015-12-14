@@ -39,6 +39,7 @@ public final class YourAppWebappPropertyIds {
 ```
 
 Immutable property: the key must represents an entry in <code>configuration.properties</code> file.
+
 Mutable property: the key is the entry in the table <code>Parameter</code>.
 
 ## Configuration
@@ -72,6 +73,8 @@ public class YourAppWebappApplicationPropertyConfig extends AbstractApplicationP
 ```
 
 <code>IPropertyRegistry</code> provides a bunch of methods to register properties.
+
+**Warning** do not use <code>AbstractApplicationPropertyConfig</code> twice since it defines some singleton beans.
 
 ## Register
 
