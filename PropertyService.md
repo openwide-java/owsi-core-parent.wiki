@@ -62,7 +62,7 @@ In your <code>webapp</code> module set up a JavaConfig as following:
 
 ```java
 @Configuration
-public class YourAppWebappApplicationPropertyConfig extends AbstractApplicationPropertyRegistryConfig {
+public class YourAppWebappApplicationPropertyRegisterConfig extends AbstractApplicationPropertyRegistryConfig {
 
 	@Override
 	public void register(IPropertyRegistry registry) {
