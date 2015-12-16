@@ -53,6 +53,13 @@ new JPAQuery<MyEntity>(getEntityManager())
 
  * You may run into an issue if you've got PostgreSQL indexes on computed expressions. You'll need to remove them until [HHH-10191](https://hibernate.atlassian.net/browse/HHH-10191) has been solved.
  * When using `javax.persistence.Index` with Hibernate, now the column names in columnList are *really* column names, not some mix-up of physical and logical names: if you had written myEmbeddable.myProperty_id, it becomes myEmbeddable_myProperty_id (or whatever name your column has)
+ *  If you were using the deprecated datatype `org.hibernate.type.StringClobType`, then be sure to switch to `fr.openwide.core.jpa.hibernate.usertype.StringClobType` (as the former has been removed).
+ * The naming strategy system changed in Hibernate 5. You must now add this to your `configuration-private.properties`
+```
+hibernate.implicit_naming_strategy=fr.openwide.core.jpa.hibernate.model.naming.ImplicitNamingStrategyLegacyJpaComponentPathImpl
+hibernate.physical_naming_strategy=fr.openwide.core.jpa.hibernate.model.naming.PostgreSQLPhysicalNamingStrategyImpl
+hibernate.id.new_generator_mappings=false
+```
 
 ## Hibernate Search & Lucene
  * `SortField.STRING` is now `SortField.Type.STRING`
@@ -135,6 +142,12 @@ hibernate.id.new_generator_mappings=false
 
 Database
 ===
+
+ * You may have missing columns in the tables mapped to your `GenericLocalizedGenericListItem` entities. Please check them out.
+ * The position in `GenericLocalizedGenericListItem`s is not nullable anymore. Execute this for each table:
+```
+update XXX set position=0 where position is null;
+```
 
  * The hash generated for foreign key constraints name has changed. Therefore, you will probably end up with duplicate foreign keys. After checking that this is effectively the case, you can use the following query to generate a cleanup script:
 ```sql
