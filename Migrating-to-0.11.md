@@ -91,58 +91,33 @@ The external link checker now has its own Maven module. See https://github.com/o
 
 ## Properties
 
-Replace <code>ParameterServiceImpl</code> and <code>MyApplicationConfigurer</code> by <code>PropertyId</code> and <code>PropertyService</code> from OWSI-Core.
+Both immutable and mutable properties are now handled by `PropertyService`. See https://github.com/openwide-java/owsi-core-parent/wiki/PropertyService to use it in your app.
 
-**Basic immutable property**
-```java
-public static final ImmutablePropertyId<String> MAINTENANCE_URL = new ImmutablePropertyId<>("maintenance.url");
-```
-```java
-propertyService.registerString(MAINTENANCE_URL);
-```
-**Immutable property with custom converter/function**
-```java
-public static final ImmutablePropertyId<Date> DATE_PICKER_RANGE_MAX_DATE = new ImmutablePropertyId<>("datePicker.range.max.yearsFromNow");
-```
-```java
-propertyService.registerImmutable(DATE_PICKER_RANGE_MAX_DATE, new Function<String, Date>() {
-	@Override
-	public Date apply(String input) {
-		Integer years = Ints.stringConverter().convert(input);
-		if (years == null) {
-			return null;
-		}
-		return DateUtils.truncate(
-				DateUtils.addYears(new Date(), years),
-				Calendar.DAY_OF_MONTH
-		);
-	}
-});
-```
-**Mutable property with dynamic key with default value**
-```java
-public static final MutablePropertyIdTemplate<Boolean> DATA_UPGRADE_DONE_TEMPLATE = new MutablePropertyIdTemplate<>("dataUpgrade.%1s");
-public static final MutablePropertyId<Boolean> dataUpgrade(IDataUpgrade dataUpgrade) {
-	return DATA_UPGRADE_DONE_TEMPLATE.create(dataUpgrade.getName());
-}
-```
-```java
-propertyService.registerBoolean(DATA_UPGRADE_DONE_TEMPLATE, false);
-```
-**Property - enum**
-```java
-public static final ImmutablePropertyId<Environment> ENVIRONMENT = new ImmutablePropertyId<Environment>("environment");
-```
-```java
-propertyService.registerEnum(ENVIRONMENT, Environment.class, Environment.production);
-```
-**Property - collection**
-```java
-public static final ImmutablePropertyId<List<MediaType>> FICHIER_PIECE_JOINTE_MEDIA_TYPES = new ImmutablePropertyId<>("fichier.pieceJointe.mediaTypes");
-```
-```java
-propertyService.register(FICHIER_PIECE_JOINTE_MEDIA_TYPES, new StringCollectionConverter<>(Enums.stringConverter(MediaType.class), Suppliers2.<MediaType>arrayList()));
-```
+ * `CoreConfigurer`: getter methods are deprecated and redirect to `propertyService`. Utility methods are also deprecated.
+ * `AbstratParameterServiceImpl`: getter and setter methods are depreacted and redirect to `propertyService`. Utility methods are also deprecated.
+
+**Important notes**
+ * Properties wrapping a date (or a date time) must respect the following format 'yyyy-MM-dd' (or 'yyyy-MM-dd HH:mm(:ss)') and registered in `PropertyService`. See `StringDateConverter` and `StringDateTimeConverter`.
+ * `ConfigurationLogger`: As previously it use _propertyNamesForInfoLogLevel_ property but it is based now on `PropertyService`. That's why all the properties you want to display must be registered in the `PropertyService`.
+ * To display a warning message in case of `null` value while retrieving a property add the following entry in your log4j file: `log4j.logger.fr.openwide.core.spring.property.service.PropertyServiceImpl=DEBUG`.
+
+### Keep old school properties management
+
+This case is not tested yet and is **not recommended**. Please, as much as possible, migrate to the `PropertyService`.
+
+Get the latest version of both `CoreConfigurer` and `AbstratParameterServiceImpl` (+ `IAbstratParameterService`) from the previous version of OWSI-Core and bring back all methods and attributs needed in your own `YourAppConfigurer` and `ParameterServiceImpl` (+ `IParameterService`).
+
+### Migrate to PropertyService
+
+See https://github.com/openwide-java/owsi-core-parent/wiki/PropertyService
+
+* Create a `YourAppCorePropertyIds` and a `YourAppApplicationPropertyConfig` in your `core` module.
+* Create a `YourAppWebappPropertyIds` and a `YourAppApplicationPropertyRegistryConfig` in your `webapp` module.
+* Register your properties.
+* Deprecate everything in `YourAppConfigurer` and `ParameterServiceImpl`
+* Fix all deprecated warnings caused by the configurer and the parameter service. See Javadoc on deprecated methods in OWSI-Core to make it easier.
+* Remove `ParameterServiceImpl` and `IParameterService`.
+* Remove everything from `YourAppConfigurer`.
 
 Configuration
 ===
