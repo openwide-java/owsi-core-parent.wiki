@@ -89,6 +89,8 @@ Internal changes
 
 The external link checker now has its own Maven module. See https://github.com/openwide-java/owsi-core-parent/wiki/ExternalLinkChecker if you use it in your app.
 
+Related to the new `PropertyService`: you also have to use `JpaExternalLinkCheckerConfig` (import) in your app.
+
 ## Properties
 
 Both immutable and mutable properties are now handled by `PropertyService`. See https://github.com/openwide-java/owsi-core-parent/wiki/PropertyService to use it in your app.
