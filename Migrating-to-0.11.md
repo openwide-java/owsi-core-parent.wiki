@@ -97,7 +97,7 @@ Both immutable and mutable properties are now handled by `PropertyService`. See 
  * `AbstratParameterServiceImpl`: getter and setter methods are depreacted and redirect to `propertyService`. Utility methods are also deprecated.
 
 **Important notes**
- * Properties wrapping a date (or a date time) must respect the following format 'yyyy-MM-dd' (or 'yyyy-MM-dd HH:mm(:ss)') and registered in `PropertyService`. See `StringDateConverter` and `StringDateTimeConverter`.
+ * Properties wrapping a date (or a date time) and registered in `PropertyService` must respect the following format 'yyyy-MM-dd' (or 'yyyy-MM-dd HH:mm(:ss)'). See `StringDateConverter` and `StringDateTimeConverter`.
  * `ConfigurationLogger`: As previously it use _propertyNamesForInfoLogLevel_ property but it is based now on `PropertyService`. That's why all the properties you want to display must be registered in the `PropertyService`.
  * To display a warning message in case of `null` value while retrieving a property add the following entry in your log4j file: `log4j.logger.fr.openwide.core.spring.property.service.PropertyServiceImpl=DEBUG`.
 
