@@ -128,6 +128,28 @@ See https://github.com/openwide-java/owsi-core-parent/wiki/PropertyService
 * Remove `ParameterServiceImpl` and `IParameterService`.
 * Remove everything from `YourAppConfigurer`.
 
+## SecurityPasswordRules
+
+SecurityPasswordRules is now a builder and provide a `Set<Rule>`.
+
+```java
+SecurityPasswordRules
+	.builder()
+	.minMaxLength(..., ...)
+	.forbiddenUsername()
+	.rule(YourCustomRule())
+	.build();
+```
+
+Also, replace `SecurityPasswordRules.DEFAULT `:
+
+```java
+SecurityPasswordRules
+	.builder()
+	.minMaxLength(User.MIN_PASSWORD_LENGTH, User.MAX_PASSWORD_LENGTH)
+	.build();
+```
+
 Configuration
 ===
 
