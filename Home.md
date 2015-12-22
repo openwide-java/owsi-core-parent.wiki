@@ -28,7 +28,7 @@
 * [[UIIE8Support]] (TODO YRO)
 
 ## Modules
-
+* [[HistoryLogAudit]]
 * [[Notifications]]
 * [[TaskExecutor]]
 * [[ExternalLinkChecker]]
