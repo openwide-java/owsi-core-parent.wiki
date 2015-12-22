@@ -1,5 +1,10 @@
 # Hibernate
 
+## Resources
+
+ * [[Full contribution procedure|https://github.com/hibernate/hibernate-orm/wiki/Contributing-Code]]
+ * [[How to develop using Eclipse (see below for more concrete explanations)|https://developer.jboss.org/wiki/ContributingToHibernateUsingEclipse]]
+
 ## Developing
 
 Hibernate uses Gradle. This means some pain if you haven't had to work with it in Eclipse, ever.
