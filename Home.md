@@ -10,6 +10,7 @@
 * [[Hibernate Search & Lucene]]
 * [[Migrating to 0.11]]
 * [[Cronjobs]]
+* [[Contributing to upstream]]
 
 ## Best practices
 
