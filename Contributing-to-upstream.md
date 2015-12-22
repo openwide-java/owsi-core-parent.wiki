@@ -1,8 +1,10 @@
 # Hibernate
 
+Our cloned repo: [[https://github.com/openwide-java/hibernate-orm]]
+
 ## Resources
 
- * [[Full contribution procedure|https://github.com/hibernate/hibernate-orm/wiki/Contributing-Code]]
+ * [[Full contribution procedure|https://github.com/hibernate/hibernate-orm/wiki/Contributing-Code]] (also [[here|https://github.com/openwide-java/hibernate-orm/blob/master/CONTRIBUTING.md]], but it seems to be almost the same)
  * [[How to develop using Eclipse (see below for more concrete explanations)|https://developer.jboss.org/wiki/ContributingToHibernateUsingEclipse]]
 
 ## Developing
@@ -39,3 +41,11 @@ You'll end up launching your test this way (example for a test in hibernate-core
 ```
 ./gradlew -Dhibernate.dialect=org.hibernate.dialect.PostgreSQL9Dialect -Dhibernate.connection.url=jdbc:postgresql://localhost:5432/hibernate_test -Dhibernate.connection.username=hibernate -Dhibernate.connection.password=hibernate -Dhibernate.connection.driver_class=org.postgresql.Driver :hibernate-core:test --tests 'MyTestClassName'
 ```
+
+# Hibernate Search
+
+Our cloned repo: [[https://github.com/openwide-java/hibernate-search]]
+
+## Resources
+
+ * [[Full contribution procedure|https://developer.jboss.org/wiki/ContributingtoHibernateSearch]]
