@@ -11,7 +11,9 @@ historyLogService.log(HistoryEventType.SIGN_IN, HistoryLogObjectsBean.of(user));
 ```
 Actions are defined in `HistoryEventType` which is an enum.
 
+`HistoryLogObjectsBean` is the place where we centralize how the action is transformed into an `HistoryLog` object.
 
+The concrete `HistoryLog` object is defined in the archetype: you can add specific fields to it if needed. It's typically not recommended to randomly use the object1...4 fields.
 
 ## Misc
 
