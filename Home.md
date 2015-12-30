@@ -10,6 +10,7 @@
 * [[Hibernate Search & Lucene]]
 * [[Migrating to 0.11]]
 * [[Cronjobs]]
+* [[Maven]]
 * [[Contributing to upstream]]
 
 ## Best practices
@@ -33,3 +34,7 @@
 * [[TaskExecutor]]
 * [[ExternalLinkChecker]]
 * [[PropertyService]]
+
+## Infrastructure
+* [[InfrastructureTomcat]]
+* [[InfrastructureApache]]
