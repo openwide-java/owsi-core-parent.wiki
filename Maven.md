@@ -1,0 +1,36 @@
+## Deploy to several servers using the maven-deploy-plugin
+
+```xml
+<build>
+	<plugins>
+		<plugin>
+			<groupId>org.codehaus.mojo</groupId>
+			<artifactId>wagon-maven-plugin</artifactId>
+			<executions>
+				<execution>
+					<id>upload-war-to-front1</id>
+					<phase>deploy</phase>
+					<goals>
+						<goal>upload-single</goal>
+					</goals>
+					<configuration>
+						<fromFile>${project.build.directory}/${project.artifactId}-${project.version}-${assembly.environment}.tar.gz</fromFile>
+						<url>${front1-deployment-url}</url>
+					</configuration>
+				</execution>
+				<execution>
+					<id>upload-war-to-front2</id>
+					<phase>deploy</phase>
+					<goals>
+						<goal>upload-single</goal>
+					</goals>
+					<configuration>
+						<fromFile>${project.build.directory}/${project.artifactId}-${project.version}-${assembly.environment}.tar.gz</fromFile>
+						<url>${front2-deployment-url}</url>
+					</configuration>
+				</execution>
+			</executions>
+		</plugin>
+	</plugins>
+</build>
+```
