@@ -26,7 +26,7 @@
 
 * [[UIBootstrap]]
 * [[UIFontAwesome]]
-* [[UI - Plugins (JS, CSS)]] (TODO)
+* [[UI Plugins (JS, CSS)]] (TODO)
 * [[UIIE8Support]] (TODO YRO)
 
 ## Modules
