@@ -128,6 +128,15 @@ See https://github.com/openwide-java/owsi-core-parent/wiki/PropertyService
 * Remove `ParameterServiceImpl` and `IParameterService`.
 * Remove everything from `YourAppConfigurer`.
 
+## Audit
+
+The audit classes have been removed.
+
+You should either:
+
+ * Copy the old Audit base classes in your own project
+ * Or (better) use the brand-new HistoryLog framework. See [[HistoryLog & Audit]] 
+
 ## SecurityPasswordRules
 
 SecurityPasswordRules is now a builder and provide a `Set<Rule>`.
