@@ -2,7 +2,7 @@
 
 The history log machinery is designed to track the action performed on our business entities.
 
-It can also be used to track the differences but this feature should be used with caution as it can be quite time consuming to configure.
+It can also be used to track the differences but this feature should be used with caution as it can be quite time consuming to configure and has a negative impact on performance.
 
 ## API
 
