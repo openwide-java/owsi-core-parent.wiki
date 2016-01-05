@@ -27,7 +27,8 @@
 * [[UIBootstrap]]
 * [[UIFontAwesome]]
 * [[UI Plugins (JS, CSS)]] (TODO)
-* [[UIIE8Support]] (TODO YRO)
+* [[UI IE8Support]] (TODO YRO)
+* [[UI Data tables]] (TODO YRO)
 
 ## Modules
 * [[HistoryLog & Audit]]
