@@ -230,3 +230,20 @@ WHERE char_length(pc.conname) = 18 and pc.conname ilike 'fk%'
 ORDER BY pclsc.relname;
 ```
 
+Wicket Resource Security
+===
+
+Until now security context was not set in Wicket Resource because we used this snippet:
+
+```xml
+<security:http pattern="/wicket/resource/**" security="none" />
+```
+
+However, since `DropDownChoice` may use Wicket Resource to fetch data we need a security context (e.g. to retrieve current authenticated user). That's why we use now `intercept-url` to protect resources: 
+
+```xml
+<security:intercept-url pattern="/wicket/resource/fr.openwide.core.myapp.web.application.common.template.js.*/**" access="hasRole('ROLE_ANONYMOUS')" />
+<security:intercept-url pattern="/wicket/resource/fr.openwide.core.myapp.web.application.common.template.styles.*/**" access="hasRole('ROLE_ANONYMOUS')" />
+<security:intercept-url pattern="/wicket/resource/fr.openwide.core.myapp.web.application.*/**" access="hasRole('ROLE_AUTHENTICATED')" />
+<security:intercept-url pattern="/wicket/resource/**" access="hasRole('ROLE_ANONYMOUS')" />
+```
