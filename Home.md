@@ -20,7 +20,6 @@
 * [[Predicate]]
 * [[Renderer]]
 * [[SearchQuery]]
-* [[Portfolio]]
 
 ## UI
 
