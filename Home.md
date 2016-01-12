@@ -30,12 +30,12 @@
 * [[UI Data tables]] (TODO YRO)
 * [[UI Forms]] (TODO)
 
-## Modules
+## Features
+* [[PropertyService]]
+* [[E-mail notifications]]
 * [[HistoryLog & Audit]]
-* [[Notifications]]
 * [[TaskExecutor]]
 * [[ExternalLinkChecker]]
-* [[PropertyService]]
 
 ## Infrastructure
 * [[InfrastructureTomcat]]
