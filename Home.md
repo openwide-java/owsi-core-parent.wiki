@@ -29,6 +29,7 @@
 * [[UI Plugins (JS, CSS)]] (TODO)
 * [[UI IE8Support]] (TODO YRO)
 * [[UI Data tables]] (TODO YRO)
+* [[UI Forms]] (TODO)
 
 ## Modules
 * [[HistoryLog & Audit]]
