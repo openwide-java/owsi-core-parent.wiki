@@ -73,7 +73,7 @@ hibernate.id.new_generator_mappings=false
  * Dates are now stored as `Long` so you need to sort them using `Sort.Type.LONG`
  * Lucene has been upgraded. You will have to wipe clean your indexes and reindex everything
  * For any field on which you perform a sort, you should now use the `@SortableField` (or `@SortableFields`) annotation. This is not mandatory, but will offer better performance and avoid annoying logs.
-   * Note that using it on an @Id attribute will result in breaking your application startup until a fix for [[HSEARCH-2069|https://hibernate.atlassian.net/browse/HSEARCH-2069]] is released.
+   * Note that, to sort GenericEntities by ID, you should now use the `GenericEntity.ID_SORT` field (or you'll get annoying warnings in your logs).
  * The use of Lucene's `TokenStream` is now more safeguarded; this may lead to exceptions where you were not using it properly. Make sure that:
    * You always instantiate them in a try-with-resource (`try (TokenStream = /* ... */) { /* ... */ }`)
    * You always call `.reset()` before use
