@@ -99,6 +99,10 @@ hibernate.id.new_generator_mappings=false
 Internal changes
 ===
 
+## Webapp
+
+ * The `FormErrorDecoratorListener` has been pulled from various projets to OWSI-Core. Use OWSI-Core's version.
+
 ## External link checker
 
 The external link checker now has its own Maven module. See https://github.com/openwide-java/owsi-core-parent/wiki/ExternalLinkChecker if you use it in your app.
