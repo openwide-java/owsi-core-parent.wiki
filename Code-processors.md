@@ -9,7 +9,18 @@ At the moment, there are two metamodels in an application:
 
 # Troubleshooting
 
-## Cannot find symbol
+## Bindgen's bindings code won't compile
+
+In some cases, bindgen will generate code that won't compile. You may ignore code generation for selected attributes by adding `skipAttribute.your.package.YourClass.yourAttribute` to `bindgen.properties`.
+
+There are known issues with bindgen code generation of some classes in OWSI-Core. You may use the following lines to work around these issues. If those are not up-to-date, check out the [basic application's bindgen.properties](https://github.com/openwide-java/owsi-core-parent/blob/master/basic-application/basic-application-core/bindgen.properties)
+
+```
+skipAttribute.fr.openwide.core.jpa.business.generic.model.GenericEntityReference.entityClass=true
+skipAttribute.fr.openwide.core.commons.util.fieldpath.FieldPath.root=true
+```
+
+## "Cannot find symbol"
 
 If you spot errors like this in your maven build:
 
