@@ -78,6 +78,10 @@ public class YourAppWebappApplicationPropertyRegisterConfig extends AbstractAppl
 
 ## Register
 
+### Important note
+
+It is strongly recommended to define a default value for collection properties in order to always get a collection even if the value is `null`.
+
 **Basic immutable property**
 ```java
 public static final ImmutablePropertyId<String> MAINTENANCE_URL = new ImmutablePropertyId<>("maintenance.url");
