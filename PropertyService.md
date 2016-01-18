@@ -1,20 +1,27 @@
-**TODO: finalize this documentation and refine the [[migration guide|Migrating to 0.11]].**
-
-***
-
 ## About
 
-OWSI-Core comes with a property service allowing to define and use properties of the application in a simple way.
+The PropertyService gets and sets the values for your application's properties in a typesafe manner.
+These might be stored in `*.properties` file (beging "immutable" properties) or in database ("mutable" properties).
 
 ## Architecture
 
-Both immutable and mutable properties are handled. Immutable properties (<code>ImmutablePropertyId</code>) are linked to <code>configuration.properties</code>. Mutable properties (<code>MutablePropertyId</code>) are stored in database in table <code>Parameter</code> as <code>String</code>.
+Properties are referenced to using their *id*, which may have one of two types:
 
-<code>Convereter</code> from Guava is used to retrieve and set a property. <Code>Function</code> can be used for an immutable property since it is a one-way use (no update).
+ * `ImmutablePropertyId` for immutable properties that are linked to <code>configuration.properties</code>.
+ * `MutablePropertyId` for mutable properties that are stored in database in table <code>Parameter</code> as <code>String</code>. Beware that the other columns of this table are deprecated.
 
-## Property Id
+Here are the basic principles:
 
-A property id represents a property and will be registered later.
+ * Properties are first registered using their ID during the application initialization. The registration involves telling to the `PropertyService` how to convert the property value to and from its string representation, which is done by providing a `Converter` (a Guava type), or (for immutable properties that don't need to be converter back to string) a `Function`.
+ * During the execution of the application, the property values may be retrived using the service's `get` method, or altered using the `set` method.
+
+## Using it in you application
+
+### Declare the IDs
+
+You must first declare constants for your property ids. You'd better have two sets of property ids: one for you core (non-UI) project and the other for you webapp (UI) project.
+
+The keys passed as parameters to the ids's constructors are the one used to retrieve the values, either in the `configuration.properties` file or in database.
 
 ```java
 public final class YourAppCorePropertyIds {
@@ -38,17 +45,20 @@ public final class YourAppWebappPropertyIds {
 }
 ```
 
-Immutable property: the key must represents an entry in <code>configuration.properties</code> file.
+### Register the properties
 
-Mutable property: the key is the entry in the table <code>Parameter</code>.
+In your <code>core</code> module set up a JavaConfig as follows. 
 
-## Configuration
-
-In your <code>core</code> module set up a JavaConfig as following:
+**Beware that `AbstractApplicationPropertyConfig` also declares the property service, which is a singleton**. Thus it must only be used once (in your core module).
 
 ```java
 @Configuration
 public class YourAppCoreApplicationPropertyConfig extends AbstractApplicationPropertyConfig {
+
+	@Override
+	public IMutablePropertyDao mutablePropertyDao() {
+		return new ParameterDaoImpl();
+	}
 
 	@Override
 	public void register(IPropertyRegistry registry) {
@@ -58,7 +68,7 @@ public class YourAppCoreApplicationPropertyConfig extends AbstractApplicationPro
 }
 ```
 
-In your <code>webapp</code> module set up a JavaConfig as following:
+In your <code>webapp</code> module set up a JavaConfig as follows:
 
 ```java
 @Configuration
@@ -72,15 +82,30 @@ public class YourAppWebappApplicationPropertyRegisterConfig extends AbstractAppl
 }
 ```
 
-<code>IPropertyRegistry</code> provides a bunch of methods to register properties.
+<code>IPropertyRegistry</code> provides a bunch of methods to register properties. See details below.
 
-**Warning** do not use <code>AbstractApplicationPropertyConfig</code> twice since it defines some singleton beans.
+### Access the properties
 
-## Register
+Anywhere an IPropertyService is available (it can be injected), do the following:
+
+```java
+@Autowired
+private IPropertyService propertyService;
+
+// Get a value
+propertyService.get(YourAppCorePropertyIds.CORE_IMMUTABLE_MYTYPE_PROPERTY);
+
+// Set a value (only for mutable properties)
+propertyService.set(YourAppCorePropertyIds.CORE_MUTABLE_STRING_PROPERTY, "NewValue");
+
+```
+## Details about registration
 
 ### Important note
 
 It is strongly recommended to define a default value for collection properties in order to always get a collection even if the value is `null`.
+
+### Examples
 
 **Basic immutable property**
 ```java
@@ -131,20 +156,4 @@ public static final ImmutablePropertyId<List<MediaType>> FICHIER_PIECE_JOINTE_ME
 ```
 ```java
 propertyService.register(FICHIER_PIECE_JOINTE_MEDIA_TYPES, new StringCollectionConverter<>(Enums.stringConverter(MediaType.class), Suppliers2.<MediaType>arrayList()));
-```
-
-## Use
-
-```java
-@Autowired
-private IPropertyService propertyService;
-
-// ...
-
-propertyService.get(YourAppCorePropertyIds.CORE_IMMUTABLE_MYTYPE_PROPERTY);
-
-// ...
-
-propertyService.set(YourAppCorePropertyIds.CORE_MUTABLE_STRING_PROPERTY, "NewValue");
-
 ```
