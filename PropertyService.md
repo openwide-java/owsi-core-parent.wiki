@@ -21,15 +21,15 @@ Here are the basic principles:
 
 You must first declare constants for your property ids. You'd better have two sets of property ids: one for you core (non-UI) project and the other for you webapp (UI) project.
 
-The keys passed as parameters to the ids's constructors are the one used to retrieve the values, either in the `configuration.properties` file or in database.
+The keys passed as parameters to `AbstractPropertyIds`'s methods are the one used to retrieve the values, either in the `configuration.properties` file or in database.
 
 ```java
-public final class YourAppCorePropertyIds {
+public final class YourAppCorePropertyIds extends AbstractPropertyIds {
 
-	public static final ImmutablePropertyId<Integer> CORE_IMMUTABLE_INTEGER_PROPERTY = new ImmutablePropertyId<Integer>("core.immutable.integer.property");
-	public static final ImmutablePropertyId<MyType> CORE_IMMUTABLE_MYTYPE_PROPERTY = new ImmutablePropertyId<String>("core.immutable.mytype.property");
+	public static final ImmutablePropertyId<Integer> CORE_IMMUTABLE_INTEGER_PROPERTY = immutable("core.immutable.integer.property");
+	public static final ImmutablePropertyId<MyType> CORE_IMMUTABLE_MYTYPE_PROPERTY = immutable("core.immutable.mytype.property");
 
-	public static final MutablePropertyId<String> CORE_MUTABLE_STRING_PROPERTY = new MutablePropertyId<String>("core.mutable.string.property");
+	public static final MutablePropertyId<String> CORE_MUTABLE_STRING_PROPERTY = mutable("core.mutable.string.property");
 
 }
 ```
@@ -37,10 +37,10 @@ public final class YourAppCorePropertyIds {
 ```java
 public final class YourAppWebappPropertyIds {
 
-	public static final ImmutablePropertyId<Long> WEBAPP_IMMUTABLE_LONG_PROPERTY = new ImmutablePropertyId<Long>("webapp.immutable.long.property");
-	public static final ImmutablePropertyId<MyType> WEBAPP_IMMUTABLE_MYTYPE_PROPERTY = new ImmutablePropertyId<String>("webapp.immutable.mytype.property");
+	public static final ImmutablePropertyId<Long> WEBAPP_IMMUTABLE_LONG_PROPERTY = immutable("webapp.immutable.long.property");
+	public static final ImmutablePropertyId<MyType> WEBAPP_IMMUTABLE_MYTYPE_PROPERTY = immutable("webapp.immutable.mytype.property");
 
-	public static final MutablePropertyId<String> WEBAPP_MUTABLE_STRING_PROPERTY = new MutablePropertyId<String>("webapp.mutable.string.property");
+	public static final MutablePropertyId<String> WEBAPP_MUTABLE_STRING_PROPERTY = mutable("webapp.mutable.string.property");
 
 }
 ```
@@ -82,11 +82,11 @@ public class YourAppWebappApplicationPropertyRegisterConfig extends AbstractAppl
 }
 ```
 
-<code>IPropertyRegistry</code> provides a bunch of methods to register properties. See details below.
+`IPropertyRegistry` provides a bunch of methods to register properties. See details below.
 
 ### Access the properties
 
-Anywhere an IPropertyService is available (it can be injected), do the following:
+Anywhere an `IPropertyService` is available (it can be injected), do the following:
 
 ```java
 @Autowired
@@ -109,14 +109,14 @@ It is strongly recommended to define a default value for collection properties i
 
 **Basic immutable property**
 ```java
-public static final ImmutablePropertyId<String> MAINTENANCE_URL = new ImmutablePropertyId<>("maintenance.url");
+public static final ImmutablePropertyId<String> MAINTENANCE_URL = immutable("maintenance.url");
 ```
 ```java
 propertyService.registerString(MAINTENANCE_URL);
 ```
 **Immutable property with custom converter/function**
 ```java
-public static final ImmutablePropertyId<Date> DATE_PICKER_RANGE_MAX_DATE = new ImmutablePropertyId<>("datePicker.range.max.yearsFromNow");
+public static final ImmutablePropertyId<Date> DATE_PICKER_RANGE_MAX_DATE = immutable("datePicker.range.max.yearsFromNow");
 ```
 ```java
 propertyService.registerImmutable(DATE_PICKER_RANGE_MAX_DATE, new Function<String, Date>() {
@@ -135,7 +135,7 @@ propertyService.registerImmutable(DATE_PICKER_RANGE_MAX_DATE, new Function<Strin
 ```
 **Mutable property with dynamic key with default value**
 ```java
-public static final MutablePropertyIdTemplate<Boolean> DATA_UPGRADE_DONE_TEMPLATE = new MutablePropertyIdTemplate<>("dataUpgrade.%1s");
+public static final MutablePropertyIdTemplate<Boolean> DATA_UPGRADE_DONE_TEMPLATE = mutableTemplate("dataUpgrade.%1s");
 public static final MutablePropertyId<Boolean> dataUpgrade(IDataUpgrade dataUpgrade) {
 	return DATA_UPGRADE_DONE_TEMPLATE.create(dataUpgrade.getName());
 }
@@ -145,14 +145,14 @@ propertyService.registerBoolean(DATA_UPGRADE_DONE_TEMPLATE, false);
 ```
 **Property - enum**
 ```java
-public static final ImmutablePropertyId<Environment> ENVIRONMENT = new ImmutablePropertyId<Environment>("environment");
+public static final ImmutablePropertyId<Environment> ENVIRONMENT = immutable("environment");
 ```
 ```java
 propertyService.registerEnum(ENVIRONMENT, Environment.class, Environment.production);
 ```
 **Property - collection**
 ```java
-public static final ImmutablePropertyId<List<MediaType>> FICHIER_PIECE_JOINTE_MEDIA_TYPES = new ImmutablePropertyId<>("fichier.pieceJointe.mediaTypes");
+public static final ImmutablePropertyId<List<MediaType>> FICHIER_PIECE_JOINTE_MEDIA_TYPES = immutable("fichier.pieceJointe.mediaTypes");
 ```
 ```java
 propertyService.register(FICHIER_PIECE_JOINTE_MEDIA_TYPES, new StringCollectionConverter<>(Enums.stringConverter(MediaType.class), Suppliers2.<MediaType>arrayList()));
