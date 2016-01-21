@@ -4,40 +4,76 @@ The history log machinery is designed to track the action performed on our busin
 
 It can also be used to track the differences but this feature should be used with caution as it can be quite time consuming to configure and has a negative impact on performance.
 
-## API
+Logs are performed upon commit (just before the commit), in order to: 
 
-### Simple audit
+ * Remove duplicate logs
+ * Ensure that all edits on the entities are over, so that a diff can safely be computed
+
+**Warning:** Please note that when performing a batch processing, you should take care of calling `ITransactionSynchronizationTaskManagerService.beforeClear()` before flushing the indexes and clearing the Hibernate session, so that the logs can be safely flushed too.
+
+## Using it in your application
+
+### Setting up
+
+The basic application provide a basic (but functional) template for setting up the HistoryLog. See package `fr.openwide.core.basicapp.core.business.history` for more information. 
+
+The minimal set of classes to define includes:
+ * The concrete enum representing `HistoryEvents` (create, update, sign-in, ...)
+ * The concrete class for your `HistoryLog`s, with (optionally) custom fields.
+ * Your `HistoryLogDao` and `HistoryLogService`, which may simply extend the provided abstract classes
+ * Your own implementation of the bean that will store additional informations about log objects: `HistoryLogAdditionalInformationBean`. This bean serves as a way to pass additional parameters to the `HistoryLogService`: secondary objects (for actions performed on more than one object), contextual information (to enable later search on logs with filters on objects *linked* to the main object at the time of the action), ... **It's typically not recommended to randomly use the object1...4 fields (see `AbstractHistoryLogAdditionalInformationBean` for more information).**
+
+You may also want to define a `HistoryLogSearchQuery` for querying you history. An example is provided in the basic application.
+
+### Recording simple logs
 
 ```java
-historyLogService.log(HistoryEventType.SIGN_IN, HistoryLogObjectsBean.of(user));
+historyLogService.log(HistoryEventType.SIGN_IN, user, HistoryLogAdditionalInformationBean.of(user));
 ```
-Actions are defined in `HistoryEventType` which is an enum.
 
-`HistoryLogObjectsBean` is the place where we centralize how the action is transformed into an `HistoryLog` object.
+### Recording diff-enabled logs
 
-The concrete `HistoryLog` object is defined in the archetype: you can add specific fields to it if needed. It's typically not recommended to randomly use the object1...4 fields.
-
-### Diff
-
+Linking a full diff of the main object to the  log:
 ```java
-historyLogService.logWithDifferences(HistoryEventType.UPDATE, HistoryLogObjectsBean.of(person),
+historyLogService.logWithDifferences(HistoryEventType.UPDATE, person, HistoryLogAdditionalInformationBean.of(person), userDifferenceService);
+```
+
+The code above will add to the log every change on every relevant fields of the given entity. This is typically what we do upon updates.
+
+Sometimes, though, you only want to record changes on a subset of the entity fields. This is typically what's required upon create/delete (where we know that almost all fields will change), but it may be done upon updates, too.
+
+Here's how to link a minimal diff of the main object to the log:
+```java
+historyLogService.logWithDifferences(HistoryEventType.UPDATE, person,
+				HistoryLogAdditionalInformationBean.of(person),
 				userDifferenceService.getMinimalDifferenceGenerator(),
 				userDifferenceService);
 ```
-Note: in this example, we use a custom `DifferenceGenerator` to limit the fields taken into account in the diff.
 
-An example `DifferenceService` is provided as `UserDifferenceService`. Note that it is not complete as in this example, we artificially limited the number of fields taken into account. In a normal usage, you should define every field to initialize in `getSimpleInitializationFieldsBindings`.
+Optionnally, you may pass to those methods one or several `IDifferenceHandler<T>`, which are ways for you to inspect a diff, and do something based on that information. This is typically used to update a date on the entity when some field changed.
 
-## Show the audit
+For more information about setting up a difference service, see [[DifferenceService]].
+
+## Displaying the logs on the user interface
 
 ### Basic stuff
 
-The basic application contains everything needed to display the audit. See UserHistoryLogPanel.
+The basic application contains everything needed to display the audit. See `UserHistoryLogPanel`.
 
 ### Renderers/Converters
 
-The history log machinery uses the renderers/converters infrastructure so you need to define either converters (in your Wicket `YourAppApplication` object) or renderers (in `YourAppWebappConfig`).
+The history log machinery uses the renderers/converters infrastructure so you need to define either converters (in your `YourAppApplication.newConverterLocator()` or renderers (in `YourAppWebappConfig.rendererService()`).
 
-### Keys for difference display
+### Resource keys for difference display
 
-The keys are built using the following pattern: `history.difference<entity resource key>.<property.path>`. The entity resource key is defined in AbstractHistoryRenderer.
+When the label of a field needs to be displayed, several resource keys are tried, in this order:
+
+ * `history.difference<entity resource key>.<property.path>`
+ * `business<entity resource key>.<property path>`
+ * `history.difference.common.<property.path>`
+ * `business.<property path>`
+
+The first key that actually exists in you properties is used.
+This behavior is defined in the basic application class `HistoryDifferencePathRenderer`.
+
+The resource key for each entity is defined in `AbstractHistoryRenderer`.
