@@ -36,7 +36,7 @@
 * [[PropertyService]]
 * [[E-mail notifications]]
 * [[HistoryLog & Audit]]
-* [[DifferenceService]]
+* [[DifferenceService]] (TODO YRO)
 * [[TaskExecutor]]
 * [[ExternalLinkChecker]]
 
