@@ -36,6 +36,7 @@
 * [[PropertyService]]
 * [[E-mail notifications]]
 * [[HistoryLog & Audit]]
+* [[DifferenceService]]
 * [[TaskExecutor]]
 * [[ExternalLinkChecker]]
 
