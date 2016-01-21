@@ -121,7 +121,7 @@ add(new DataView<MyItem>("item", dataProvider) {
 		item.add(new Label("content1", new ResourceModel("some.resource.key"));
 		item.add(new SomePanel("content2", item.getModel());
 	}
-} 
+})
 ```
 
 ## Which subclass to use?
