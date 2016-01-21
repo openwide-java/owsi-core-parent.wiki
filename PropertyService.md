@@ -15,7 +15,7 @@ Here are the basic principles:
  * Properties are first registered using their ID during the application initialization. The registration involves telling to the `PropertyService` how to convert the property value to and from its string representation, which is done by providing a `Converter` (a Guava type), or (for immutable properties that don't need to be converter back to string) a `Function`.
  * During the execution of the application, the property values may be retrived using the service's `get` method, or altered using the `set` method.
 
-## Using it in you application
+## Using it in your application
 
 ### Declare the IDs
 
