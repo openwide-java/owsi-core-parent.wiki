@@ -129,7 +129,7 @@ Get the latest version of both `CoreConfigurer` and `AbstratParameterServiceImpl
 
 ### 2nd (better) possibility: migrating to PropertyService
 
-See https://github.com/openwide-java/owsi-core-parent/wiki/PropertyService
+See [[PropertyService]]
 
 * Create a `YourAppCorePropertyIds` and a `YourAppApplicationPropertyConfig` in your `core` module.
 * Create a `YourAppWebappPropertyIds` and a `YourAppApplicationPropertyRegistryConfig` in your `webapp` module.
