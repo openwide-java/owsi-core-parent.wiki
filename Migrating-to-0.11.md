@@ -105,13 +105,13 @@ Internal changes
 
 ## External link checker
 
-The external link checker now has its own Maven module. See https://github.com/openwide-java/owsi-core-parent/wiki/ExternalLinkChecker if you use it in your app.
+The external link checker now has its own Maven module. See [[ExternalLinkChecker]] if you use it in your app.
 
 Related to the new `PropertyService`: you also have to use `JpaExternalLinkCheckerConfig` (import) in your app.
 
 ## Properties
 
-Both immutable and mutable properties are now handled by `PropertyService`. See https://github.com/openwide-java/owsi-core-parent/wiki/PropertyService to use it in your app.
+Both immutable and mutable properties are now handled by `PropertyService`. See [[PropertyService]] to use it in your app.
 
  * `CoreConfigurer`: getter methods are deprecated and redirect to `propertyService`. Utility methods are also deprecated.
  * `AbstratParameterServiceImpl`: getter and setter methods are depreacted and redirect to `propertyService`. Utility methods are also deprecated.
