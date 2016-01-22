@@ -84,6 +84,15 @@ hibernate.id.new_generator_mappings=false
    * You always call `.reset()` before use
    * You always call `.end()` after use
 
+## WiQuery
+
+The project has been moved to [wicketstuff](https://github.com/wicketstuff/wiquery). Thus:
+
+ * The maven artifacts have changed:
+  * `org.odlabs.wiquery:wiquery-core` is now `org.wicketstuff.wiquery:wiquery-core`
+  * `org.odlabs.wiquery:wiquery-jquery-ui` is now `org.wicketstuff.wiquery:wiquery-jquery-ui`
+ * The main package changed, too. `org.odlabs.wiquery` is now `org.wicketstuff.wiquery`. If you're running an Unix-like OS, you may fix this in your project automatically with this command (to be run from the root of your project): `find . -name '*.java' | xargs sed -i 's/^import org.odlabs.wiquery/import org.wicketstuff.wiquery/'`
+
 ## Wicket
 
  * You no longer need to depend on `fr.openwide.core.components:000-owsi-core-component-wicket-override`. Plus, it will probably harm to do so. Just remove this dependency.
