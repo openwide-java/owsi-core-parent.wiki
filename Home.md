@@ -1,5 +1,8 @@
 # OWSI-Core Documentation
 
+## Release notes
+* [[Migrating to 0.11]]
+
 ## Howtos
 
 ### Backend
@@ -10,7 +13,6 @@
  * [[HibernateMappings]]
  * [[HibernateInterceptors]]
 * [[Hibernate Search & Lucene]]
-* [[Migrating to 0.11]]
 * [[Cronjobs]]
 * [[Maven]]
 * [[Contributing to upstream]]
