@@ -23,6 +23,11 @@ find eclipse -name '*.launch' -print0 | xargs -0 sed -r -i 's/org.bsc.maven:mave
 External changes (libraries)
 ===
 
+## OpenCSV
+
+ * The maven artifact has changed. `net.sf.opencsv:opencsv` is now `com.opencsv:opencsv`.
+ * The main package changed, too. `au.com.bytecode.opencsv` is now `com.opencsv`.
+
 ## QueryDsl
  * the root package has changed
  * the general logic is now `query.select(...).from(...).fetch()`
