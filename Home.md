@@ -10,7 +10,7 @@
 * [[Code processors]]
 * [[QueryDSL]]
 * Hibernate
- * [[HibernateMappings]]
+ * [[Hibernate mappings]] (TODO)
  * [[HibernateInterceptors]]
 * [[Hibernate Search & Lucene]]
 * [[Cronjobs]]
