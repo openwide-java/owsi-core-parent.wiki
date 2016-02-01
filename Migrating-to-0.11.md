@@ -271,4 +271,4 @@ Ajax confirm link builder
 
  * `AjaxConfirmLink#build(String)` and `AjaxConfirmLink#build(String, IModel<O>)` no longer exist. Use `AjaxConfirmLink#build()` instead.
  * `AjaxConfirmLinkBuilder#create()` no longer exists. Use `AjaxConfirmLinkBuilder#create(String)` or `AjaxConfirmLinkBuilder#create(String, IModel<O>)`.
- * `AjaxConfirmLinkBuilder#onClick(SerializableFunction<AjaxRequestTarget, Void>)` and `AjaxConfirmLinkBuilder#onClick(AjaxResponseAction)` no longer exist. Use `AjaxConfirmLinkBuilder#onClick(IOneParameterAjaxAction<IModel<O>>` or `AjaxConfirmLinkBuilder#onClick(IAjaxAction)` (no parameters) instead. You can use `AbstractAjaxAction` or `AbstractOneParameterAjaxAction`.
+ * `AjaxConfirmLinkBuilder#onClick(SerializableFunction<AjaxRequestTarget, Void>)` and `AjaxConfirmLinkBuilder#onClick(AjaxResponseAction)` no longer exist. Use `AjaxConfirmLinkBuilder#onClick(IOneParameterAjaxAction<IModel<O>>)` or `AjaxConfirmLinkBuilder#onClick(IAjaxAction)` (no parameters) instead. You can use `AbstractAjaxAction` or `AbstractOneParameterAjaxAction`.
