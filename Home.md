@@ -22,6 +22,7 @@
 * [[UI Links]] (TODO YRO)
 * [[UI IE8Support]] (TODO YRO)
 * [[UI Displaying Collections]] (TODO YRO)
+* [[UI User Actions]] (TODO YRO)
 * [[UI Forms]] (TODO)
 
 ## Best practices
