@@ -7,7 +7,7 @@ TODO:
 
 ## HTML Markup
 
-The following guideline should be followed every time you add a button to a page:
+The following guidelines should be followed every time you add a button to a page:
 
  * if a click on your button launches javascript code, then use `<button type="button">`. This goes even if your button is outside of a form. This includes buttons triggering an ajax call (`AjaxLink`, `AjaxSubmitLink`, `AjaxButton`) as well as buttons triggering your own javascript.
  * if a click on your button submits a form without using ajax, then use `<button type="submit">`.
