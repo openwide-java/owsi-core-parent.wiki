@@ -5,17 +5,20 @@
 
 ## Howtos
 
+### Tools
+
+* [[Maven archetype]] (TODO)
+* [[Code processors]]
+* [[Maven]]
+
 ### Backend
 
-* [[Code processors]]
 * [[QueryDSL]]
 * Hibernate
  * [[Hibernate mappings]] (TODO)
  * [[HibernateInterceptors]]
 * [[Hibernate Search & Lucene]]
 * [[Cronjobs]]
-* [[Maven]]
-* [[Contributing to upstream]]
 
 ### UI
 
@@ -27,6 +30,7 @@
 
 ## Best practices
 
+* [[Contributing to upstream]]
 * [[Assertion]]
 * [[Predicate]]
 * [[Renderer]]
