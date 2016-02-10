@@ -53,6 +53,9 @@
 * [[UIFontAwesome]]
 * [[UI Plugins (JS, CSS)]] (TODO)
 
+### Wicket
+* [[Wicket IModel]]
+
 ## Infrastructure
 * [[InfrastructureTomcat]]
 * [[InfrastructureApache]]
