@@ -65,7 +65,7 @@ new JPAQuery<MyEntity>(getEntityManager())
 
  * You may run into an issue if you've got PostgreSQL indexes on computed expressions. You'll need to remove them until [HHH-10191](https://hibernate.atlassian.net/browse/HHH-10191) has been solved.
  * When using `javax.persistence.Index` with Hibernate, now the column names in columnList are *really* column names, not some mix-up of physical and logical names: if you had written myEmbeddable.myProperty_id, it becomes myEmbeddable_myProperty_id (or whatever name your column has)
- *  If you were using the deprecated datatype `org.hibernate.type.StringClobType`, then be sure to switch to `fr.openwide.core.jpa.hibernate.usertype.StringClobType` (as the former has been removed).
+ *  If you were using the deprecated datatype `org.hibernate.type.StringClobType`, then be sure to switch to `fr.openwide.core.jpa.hibernate.usertype.StringClobType` (as the former has been removed). Note that you may now use `fr.openwide.core.jpa.hibernate.usertype.StringClobType.TYPENAME` instead of duplicating the same inline String constant each time you need it.
  * The naming strategy system changed in Hibernate 5. You must now add this to your `configuration-private.properties`
 ```
 hibernate.implicit_naming_strategy=fr.openwide.core.jpa.hibernate.model.naming.ImplicitNamingStrategyLegacyJpaComponentPathImpl
