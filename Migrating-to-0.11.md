@@ -267,7 +267,12 @@ Until now security context was not set in Wicket Resource because we used this s
 <security:http pattern="/wicket/resource/**" security="none" />
 ```
 
-However, since `DropDownChoice` may use Wicket Resource to fetch data we need a security context (e.g. to retrieve current authenticated user). That's why we use now `intercept-url` to protect resources: 
+However, since `DropDownChoice` may now use Wicket Resources to fetch data:
+
+1. We need a security context for some of the resources (e.g. to retrieve current authenticated user, or to prevent some users to access that resource)
+2. We need to take care of which resources are publicly accessible
+
+That's why you should now use `intercept-url` to protect resources: 
 
 ```xml
 <security:intercept-url pattern="/wicket/resource/fr.openwide.core.myapp.web.application.common.template.js.*/**" access="hasRole('ROLE_ANONYMOUS')" />
@@ -275,6 +280,8 @@ However, since `DropDownChoice` may use Wicket Resource to fetch data we need a 
 <security:intercept-url pattern="/wicket/resource/fr.openwide.core.myapp.web.application.*/**" access="hasRole('ROLE_AUTHENTICATED')" />
 <security:intercept-url pattern="/wicket/resource/**" access="hasRole('ROLE_ANONYMOUS')" />
 ```
+
+Please note that, if you have to make some other resources publicly available (for example on the login page), you should change the above to suit your needs. As is, only JS files, CSS files and Resources defined in OWSI-Core are made publicly available.
 
 Ajax confirm link builder
 ===
