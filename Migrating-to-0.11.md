@@ -5,7 +5,7 @@ Tools
 Use the latest version of maven (at least Maven 3.3.1).
 
 ## Java
-~~Use JDK8. Earlier versions won't work.~~ Actually, use JDK7. A frequent VM crash was spotted when using Java 8 and a bug report is currently pending review.
+~~Use JDK8. Earlier versions won't work.~~ Actually, use JDK7. A frequent VM crash was spotted when using Java 8 on a 32-bit OS and a bug report is currently pending review.
 
 ## Bindings & code processors
 You may have trouble with your bindings. Know that:
