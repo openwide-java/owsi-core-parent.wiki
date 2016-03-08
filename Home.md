@@ -13,7 +13,7 @@
 
 ### Backend
 
-* [[QueryDSL]]
+* [[Querying]]
 * Hibernate
  * [[Hibernate mappings]] (TODO)
  * [[HibernateInterceptors]]
@@ -24,6 +24,7 @@
 
 * [[UI Links]] (TODO YRO)
 * [[UI IE8Support]] (TODO YRO)
+* [[UI Models]] (TODO YRO)
 * [[UI Displaying Collections]] (TODO YRO)
 * [[UI User Actions]] (TODO YRO)
 * [[UI Forms]] (TODO)
@@ -34,7 +35,6 @@
 * [[Assertion]]
 * [[Predicate]]
 * [[Renderer]]
-* [[SearchQuery]]
 
 ## Features
 
@@ -52,9 +52,6 @@
 * [[UIBootstrap]]
 * [[UIFontAwesome]]
 * [[UI Plugins (JS, CSS)]] (TODO)
-
-### Wicket
-* [[Wicket IModel]]
 
 ## Infrastructure
 * [[InfrastructureTomcat]]
