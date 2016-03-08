@@ -14,7 +14,7 @@ If you want to retrieve the data directly from an entity attribute (`myEntity.ge
 
 If you're not familiar with data querying in OWSI-Core, you probably should read [[Querying]] before going on.
 
-### Special case: `ISearchQuery`
+#### Special case: `ISearchQuery`
 
 If your query is an `ISearchQuery` (`AbstractHibernateSearchSearchQuery` or `AbstractJpaSearchQuery`), you may simply extend `AbstractSearchQueryDataProvider`. The typical implementation will:
 
@@ -23,7 +23,7 @@ If your query is an `ISearchQuery` (`AbstractHibernateSearchSearchQuery` or `Abs
    * calling `createSearchQuery()` with the query interface type (`IMyQuery.class`) as a parameter ;
    * and then calling methods on the resulting query in order to set the search parameters.
 
-### Other cases (service method call or non-search `IQuery`)
+#### Other cases (service method call or non-search `IQuery`)
 
  * If your query uses paging (with an offset and a limit), you'd better define a `IDataProvider`. A good place to start is `LoadableDetachableDataProvider`, which you should try extending. Also, see [[UI-Models]] for more information on `LoadableDetachableDataProvider` and its caveats.
  * If your query has no paging feature, you may simply define your own `IModel<WhateverCollectionType<T>>`. A good place to start is `LoadableDetachableModel`, which you should try extending.  Also, see [[UI-Models]] for more information on `LoadableDetachableModel` and its caveats.
@@ -156,7 +156,7 @@ add(new SubclassOfRefreshingView<MyItem>("item", dataProvider) {
 
 It depends on you data source:
 
- * for a `IDataProvider`, use a `SequenceView` (or wicket's DataView, which for now should do the same job, but may not gain as much features as SequenceView in the future).
+ * for a `IDataProvider`, use a `SequenceView` (or wicket's `DataView`, which for now should do the same job, but may not gain as much features as SequenceView in the future).
  * for a `ISequenceProvider`, use a `fr.openwide.core.wicket.more.markup.repeater.sequence.SequenceView`
  * for a `ICollectionModel<T, ?>`, use a `fr.openwide.core.wicket.more.markup.repeater.collection.CollectionView`.
  * for a `IMapModel<K, V, ?>`, use a `fr.openwide.core.wicket.more.markup.repeater.map.MapView`.
@@ -173,7 +173,13 @@ The way you will implement the "item model factory" will depend on your data sou
 
  * With Wicket's built-in `IDataProvider`, the `IDataProvider` itself will provide the item model through its `model(T)` method. This method is the "item model factory".
  * With OWSI-Core's `ISequenceProvider` the provided items are already wrapped in models: the `iterator(long, long)` method returns an `Iterator<? extends IModel<T>>`. The `ISequenceProvider` itself is the "item model factory". This also applies to `ICollectionModel` and `IMapModel`.
- * With an `IModel<? extends Collection<T>>` (be it a `LoadableDetachableModel`, a `BindableModel`, or anything else), nothing in the data source itself allows to build item models. That's why most views defined below require you to provide a `Function<? super T, ? extends IModel<T>>` that will serve as an "item model factory".
+ * With an `IModel<? extends Collection<T>>` (be it a `LoadableDetachableModel`, a `BindableModel`, or anything else), nothing in the data source itself allows to build item models. That's why most views defined above require you to provide a `Function<? super T, ? extends IModel<T>>` that will serve as an "item model factory".
+ 
+ When a `Function<? super T, ? extends IModel<T>>` is required, you may:
+ 
+ * Use `GenericEntityModel.factory()` if your items are `GenericEntity`s
+ * Use `Models.serializableModelFactory()` if your items are serializable (`Integer`, `String`, enums, ...)
+ * Define your own function if none of the above suits your needs. Take care to make the `Function` also implement `Serializable`, since it will be serialized with the page after the response.
 
 # For more advanced needs
 
