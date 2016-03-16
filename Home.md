@@ -28,6 +28,7 @@
 * [[UI Displaying Collections]] (TODO YRO)
 * [[UI User Actions]] (TODO YRO)
 * [[UI Forms]] (TODO)
+* [[UI Charts and plots]]
 
 ## Best practices
 
