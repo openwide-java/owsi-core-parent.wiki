@@ -23,7 +23,11 @@ You will encounter four types of components when you'll set up a chart:
 
 #### Setup global configuration
 
-TODO
+Add a dependency in your pom to `fr.openwide.core.components:owsi-core-component-wicket-more-jqplot`.
+
+You will also need to import some Spring configuration: add an `@Import` annotation to your webapp in order to import `fr.openwide.core.wicket.more.jqplot.config.JQPlotJavaConfig`.
+
+You may optionally, instead of importing `JQPlotJavaConfig` directly, define you own configuration that extend `JQPlotJavaConfig`. In this case, you will be able to override the default options passed to JQPlot's plots.
 
 #### Setup your chart
 
