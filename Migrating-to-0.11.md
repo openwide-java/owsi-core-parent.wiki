@@ -104,7 +104,7 @@ The project has been moved to [wicketstuff](https://github.com/wicketstuff/wique
  * in `security-http`, `use-expressions` is now `true` by default. Thus, you have to use expressions like `hasRole('xxx')` and `permitAll` or define it explicitely to `false`. Be careful that the error is triggered only when you effectively access a secured page.
  * change the `-4.0.xsd` schema to `-4.2.xsd` (Spring namespaces)
  * change the `-3.2.xsd` schema to `-4.0.xsd` (Spring Security namespaces) - obviously, you need to follow the order
- * in `security:http`, you need to add:
+ * in **every** `security:http` (even those related to simple REST API calls), you need to add:
 ```xml
 <security:headers disabled="true"/>
 <security:csrf disabled="true"/>
