@@ -15,7 +15,7 @@ Please note that WQPlot was originally [a wicketstuff project](https://github.co
 You will encounter four types of components when you'll set up a chart:
 
  * The data provider, which implements `IJQPlotDataProvider`. Its role is extracting data from your service layer (or an `IModel`, or anything you want) and provide it in a standardized form.
- * The data adapter, which implements `IJQPlotDataAdaapter`. Its role is to take data from a data provider and transform it in the WQPlot types (`BaseSeries`, `NumberSeries`, and so on) that can be used by the panel.
+ * The data adapter, which implements `IJQPlotDataAdapter`. Its role is to take data from a data provider and transform it in the WQPlot types (`BaseSeries`, `NumberSeries`, and so on) that can be used by the panel.
  * The panel itself, which extends `JQPlotPanel`. It's a Wicket component that uses the data adapter and WQPlot in order to generate the actual chart.
  * The configurers, which implement `IJQPlotConfigurer`. Their role is to customize various JQPlot options.
 
