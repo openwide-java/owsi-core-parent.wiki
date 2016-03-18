@@ -62,7 +62,7 @@ Then, pick your data adapter (it will be the bridge between your panel and your 
 
 Note: pie charts are a special case: you won't need a data adapter, just a data provider.
 
-And finally, put all of this together: you've got a basic chart. Some examples are provided in the "Statistics" page of OWSI-Core's wicket showcase (`fr.openwide.core.components:owsi-core-component-wicket-more-jqplot`).
+And finally, put all of this together: you've got a basic chart. Some examples are provided in the "Statistics" page of OWSI-Core's wicket showcase (`fr.openwide.core.showcase:wicket-showcase`).
 
 To go further:
 
@@ -71,7 +71,7 @@ To go further:
 
 ## Low-level usage
 
-If `fr.openwide.core.components:owsi-core-component-wicket-more-jqplot` is not flexible enough for your needs, you may still use raw wqplot. Some examples are provided in the "Statistics" page of OWSI-Core's wicket showcase (`fr.openwide.core.components:owsi-core-component-wicket-more-jqplot`).
+If `fr.openwide.core.components:owsi-core-component-wicket-more-jqplot` is not flexible enough for your needs, you may still use raw wqplot. Some examples are provided in the "Statistics" page of OWSI-Core's wicket showcase (`fr.openwide.core.showcase:wicket-showcase`).
 
 Keep in mind that you'll need to explicitly update jqplot options whenever the data changes (the X axis ticks, for instance, if you declared them explicitly).
 
