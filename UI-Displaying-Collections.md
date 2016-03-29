@@ -175,7 +175,7 @@ The way you will implement the "item model factory" will depend on your data sou
  * With OWSI-Core's `ISequenceProvider` the provided items are already wrapped in models: the `iterator(long, long)` method returns an `Iterator<? extends IModel<T>>`. The `ISequenceProvider` itself is the "item model factory". This also applies to `ICollectionModel` and `IMapModel`.
  * With an `IModel<? extends Collection<T>>` (be it a `LoadableDetachableModel`, a `BindableModel`, or anything else), nothing in the data source itself allows to build item models. That's why most views defined above require you to provide a `Function<? super T, ? extends IModel<T>>` that will serve as an "item model factory".
  
- When a `Function<? super T, ? extends IModel<T>>` is required, you may:
+When a `Function<? super T, ? extends IModel<T>>` is required, you may:
  
  * Use `GenericEntityModel.factory()` if your items are `GenericEntity`s
  * Use `Models.serializableModelFactory()` if your items are serializable (`Integer`, `String`, enums, ...)
