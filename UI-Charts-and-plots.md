@@ -79,7 +79,7 @@ Keep in mind that you'll need to explicitly update jqplot options whenever the d
 
 ### The plots are not drawn
 
-Please be aware that the supporting markup of your plots must be initially visible if you want the plots to be drawn automatically. If, for instance, your plots are located in an initially inactive (hidden) tab, then they will not be drawn automatically.
+Please be aware that the supporting markup of your plots must be initially visible (i.e. not `display: none`) if you want the plots to be drawn automatically. If, for instance, your plots are located in an initially inactive (hidden) tab, then they will not be drawn automatically.
 
 To address the specific case of plots in an initially inactive Bootstrap tab, you may use the following snippet:
 
