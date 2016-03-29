@@ -75,6 +75,20 @@ If `fr.openwide.core.components:owsi-core-component-wicket-more-jqplot` is not f
 
 Keep in mind that you'll need to explicitly update jqplot options whenever the data changes (the X axis ticks, for instance, if you declared them explicitly).
 
+## Troubleshooting
+
+### The plots are not drawn
+
+Please be aware that the supporting markup of your plots must be initially visible if you want the plots to be drawn automatically. If, for instance, your plots are located in an initially inactive (hidden) tab, then they will not be drawn automatically.
+
+To address the specific case of plots in an initially inactive Bootstrap tab, you may use the following snippet:
+
+```java
+tabContainer.add(new JQPlotReplotBehavior("shown.bs.tab"));
+```
+
+This will ensure that plots are "replotted" each time the user switches tabs.
+
 # Other plotting libraries
 
 No other plotting library is integrated into OWSI-Core at the moment.
