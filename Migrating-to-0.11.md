@@ -113,6 +113,10 @@ The project has been moved to [wicketstuff](https://github.com/wicketstuff/wique
 Internal changes
 ===
 
+## Core
+
+ * @PermissionObject has been moved to package `fr.openwide.core.commons.util.security`. Run the following command from the root of you project to update your imports: `find . -type f -name '*.java' -print0 | xargs -0 sed -r -i 's/fr.openwide.core.jpa.business.generic.annotation.PermissionObject/fr.openwide.core.commons.util.security.PermissionObject/g'`
+
 ## Webapp
 
  * The `FormErrorDecoratorListener` has been pulled from various projets to OWSI-Core. Use OWSI-Core's version.
