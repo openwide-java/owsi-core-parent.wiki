@@ -39,6 +39,10 @@
 
 ## Features
 
+### Security
+
+* [[Securing accesses]]
+
 ### Backend
 
 * [[PropertyService]]
