@@ -80,7 +80,18 @@ add(new CoreLabel("id", stringModel))); // Will display "List value: item1, item
 
 ### In an error message
 
-TODO. Just use `Component.getString()`
+Just use `Component.getString()` as follows:
+
+```java
+IModel<Set<MyItem>> myModel = /* ... */;
+component.error(component.getString("my.resource.key", collectionRenderer.asModel(myModel)); // Will display "List value: item1, item2, item3"
+```
+
+And define your properties as follows:
+
+```
+my.resource.key=List value: ${}
+```
 
 # DataTableBuilder
 
@@ -99,19 +110,80 @@ If all of the above seems fine to you, then go ahead with the `DataTableBuilder`
  
 ## Overview
 
-TODO
+The general pattern for building a data table is as follows:
 
-## Input Data
+ * create a builder through one of the static `start` methods
+ * add a column though one of the `.add*Column` methods, defining in particular the data to be displayed (with a binding or a `Function`)
+ * customize the column though the various methods allowing to add CSS classes on cells, to add a link for each row, to add a sort-switching link in the header, and so on
+ * repeat the same operations for each column
+ * optionally, call `.decorate` in order to create a table with an upper title and pagers, or `.bootstrapPanel` to the the same in a Bootstrap panel
+ * call `.build("wicketId")` in order to retrieve the resulting component.
 
-TODO
+Here is a (simple) example of use of `DataTableBuilder`:
 
-## Customization
+```java
+DecoratedCoreDataTablePanel<?, ?> results = 
+		DataTableBuilder.start(dataProvider, dataProvider.getSortModel())
+		.addLabelColumn(new ResourceModel("business.customer.lastName"), Bindings.customer().lastName())
+				.withLink(CustomerDescriptionPage.MAPPER)
+				.showPlaceholder()
+				.withSort(CustomerSort.LASTNAME, SortIconStyle.ALPHABET, CycleMode.NONE_DEFAULT_REVERSE)
+				.withClass("text text-sm")
+		.addLabelColumn(new ResourceModel("business.customer.firstName"), Bindings.customer().firstName())
+				.withLink(CustomerDescriptionPage.MAPPER)
+				.showPlaceholder()
+				.withSort(CustomerSort.FIRSTNAME, SortIconStyle.ALPHABET, CycleMode.NONE_DEFAULT_REVERSE)
+				.withClass("text text-sm")
+		.addLabelColumn(new ResourceModel("business.customer.birthdate.short"), Bindings.customer().birthdate(), DatePattern.REALLY_SHORT_DATE)
+				.showPlaceholder()
+				.withSort(CustomerSort.BIRTHDATE, SortIconStyle.DEFAULT, CycleMode.NONE_DEFAULT_REVERSE)
+				.withClass("date date-xs")
+				.withClass(ResponsiveHidden.XS_AND_LESS)
+		.addBootstrapLabelColumn(new ResourceModel("business.customer.status"), Bindings.customer().status(), CustomerStatusRenderer.get())
+				.withClass("statut statut-md")
+				.withClass(ResponsiveHidden.XS_AND_LESS)
+		.addLabelColumn(new ResourceModel("business.customer.sector.short"), Bindings.customer().sector())
+				.showPlaceholder()
+				.withClass("code code-sm")
+				.withClass(ResponsiveHidden.XS_AND_LESS)
+		.decorate()
+				.count("customer.list.result.count")
+				.ajaxPagers()
+		.build("results");
+```
 
-TODO
+## Data source
+
+You may provide either a `ISequenceProvider` or a `IDataProvider` to the `start` method as a data source. The resulting data table will contain exactly one row for each element provided by your data source.
+
+## Supported column types
+
+Here is a list of the built-in column types:
+
+ * Label columns (`addLabelColumn`), which display a simple textual label derived from the underlying value (through the use of a [Renderer](Renderer.md)). Optionally, the label may be wrapped in a link, or have a side link (a link on a side button) appended.
+ * Bootstrap label columns (`addBootstrapLabelColumn`), which display a textual label with a background color and prepended icon that all depend on the underlying value. Optionally, the label may be wrapped in a link, or have a side link (a link on a side button) appended.
+ * Bootstrap badge columns (`addBootstrapBadgeColumn`), which display a badge with a background color and an icon that depend on the underlying value. Optionally, the label may be wrapped in a link, or have a side link (a link on a side button) appended.
+ * Action columns (`addActionColumn`), which display one or more buttons, each button being either:
+  * A link to a bookmarkable page
+  * An action link: a link which will trigger execution of arbitrary code (with or without a confirmation popup)
+  * An **ajax** action link (with or without a confirmation popup)
+
+If none of the above suits your needs, keep in mind that you may simply use the `fr.openwide.core.wicket.more.markup.repeater.table.builder.DataTableBuilder.addColumn(ICoreColumn<T, S>)` method and pass your own column implementation as a parameter. Most of the time, you will simply have to extend `fr.openwide.core.wicket.more.markup.repeater.table.column.AbstractCoreColumn<T, S extends ISort<?>>` and implement `populateItem(Item<ICellPopulator<T>>, String, IModel<T>)` so as to add a `Fragment` defined in your own component.
 
 ### Adding components around the table 
 
-TODO
+#### Super headers
+
+You may add arbitrary rows above or below the data table by calling `addTopToolbar` or `addBottomToolbar` and then adding components, optionally attributing a colspan to each of them.
+This is great in particular if you want to add headers that span multiple columns above your column headers.
+
+#### Simple title and pager
+
+You may create a "decorated" table, with a top title and pagers, by calling `decorate` after having defined your columns. You may then define the title (optionally making it dependent on the result count, by calling `count`), add top and/or bottom pagers (`.pagers`, `.ajaxPagers`, ...), or even add arbitrary add-ins (`.addIn`).
+
+#### Bootstrap panel
+
+You may create a "decorated" table as above, but with Bootstrap styling, wrapped in a Bootstrap panel. Just call `bootstrapPanel` instead of `decorate`, and proceed the same as with `decorate`.
 
 # RefreshingViews
 
