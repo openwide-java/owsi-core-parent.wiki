@@ -11,6 +11,10 @@
 * [[Code processors]]
 * [[Maven]]
 
+### Security
+
+* [[Securing accesses]]
+
 ### Backend
 
 * [[Querying]]
@@ -38,10 +42,6 @@
 * [[Renderer]]
 
 ## Features
-
-### Security
-
-* [[Securing accesses]]
 
 ### Backend
 
