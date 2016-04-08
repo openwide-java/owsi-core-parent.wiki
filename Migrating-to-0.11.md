@@ -136,7 +136,7 @@ s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.util.IDataTableFa
 ```
  * The `DataTableBuilder` and related classes are now based on the `ISequenceProvider` instead of `IDataProvider`. You may still use `IDataProvider` as an input to the `DataTableBuilder` (it will be wrapped).
  * A new interface was introduced in order to address code execution in a wicket context: `IWicketContextExecutor`. Here are the main consequences to existing applications:
-   * You must implement `wicketContextExecutor()` in your webapp configuration (which extends `AbstractWebappConfig`). A implementation is provided in the form of `fr.openwide.core.wicket.more.notification.service.WicketContextExecutorImpl`.
+   * An object of type `IWicketContextExecutor` is now available in the Spring context. You may `@Autowire` it in your own beans, or redefine it by overriding `fr.openwide.core.wicket.more.config.spring.AbstractWebappConfig.wicketContextExecutor(WebApplication)` in your own webapp configuration.
    * Classes extending `AbstractWicketRendererServiceImpl`, `AbstractNotificationContentDescriptorFactory`, `AbstractNotificationUrlBuilderServiceImpl`, `AbstractNotificationPanelRendererServiceImpl` must now provide a `IWicketExecutor` to their super constructor and must not override `getApplicationName()` anymore.
    * Classes extending `AbstractBackgroundWicketThreadContextBuilder` should instead rely on a `IWicketContextExecutor`.
 
