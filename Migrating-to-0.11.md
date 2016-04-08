@@ -28,6 +28,10 @@ External changes (libraries)
  * The maven artifact has changed. `net.sf.opencsv:opencsv` is now `com.opencsv:opencsv`.
  * The main package changed, too. `au.com.bytecode.opencsv` is now `com.opencsv`.
 
+## FlyingSaucer (XHtmlRenderer)
+
+ * The renderer now supports border-radius. Please check that the rendering output in your project still suits you.
+
 ## QueryDsl
  * the root package has changed
  * the general logic is now `query.select(...).from(...).fetch()`
