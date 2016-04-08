@@ -135,6 +135,10 @@ s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.util.DataTableUti
 s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.util.IDataTableFactory/fr.openwide.core.wicket.more.markup.repeater.table.builder.IDataTableFactory/g
 ```
  * The `DataTableBuilder` and related classes are now based on the `ISequenceProvider` instead of `IDataProvider`. You may still use `IDataProvider` as an input to the `DataTableBuilder` (it will be wrapped).
+ * A new interface was introduced in order to address code execution in a wicket context: `IWicketContextExecutor`. Here are the main consequences to existing applications:
+   * You must implement `wicketContextExecutor()` in your webapp configuration (which extends `AbstractWebappConfig`). A implementation is provided in the form of `fr.openwide.core.wicket.more.notification.service.WicketContextExecutorImpl`.
+   * Classes extending `AbstractWicketRendererServiceImpl`, `AbstractNotificationContentDescriptorFactory`, `AbstractNotificationUrlBuilderServiceImpl`, `AbstractNotificationPanelRendererServiceImpl` must now provide a `IWicketExecutor` to their super constructor and must not override `getApplicationName()` anymore.
+   * Classes extending `AbstractBackgroundWicketThreadContextBuilder` should instead rely on a `IWicketContextExecutor`.
 
 ## External link checker
 
@@ -206,7 +210,6 @@ SecurityPasswordRules
 Configuration
 ===
 
- * Replace `org.hibernate.type.StringClobType` mentions by `fr.openwide.core.jpa.hibernate.usertype.StringClobType` or better `TypeDefinitions.STRING_CLOB`
  * Replace this : `hibernate.search.analyzer=org.hibernate.search.util.impl.PassThroughAnalyzer` with this `hibernate.search.analyzer=org.apache.lucene.analysis.core.KeywordAnalyzer`
  * The content of configuration-private.properties should be:
 ```
