@@ -134,7 +134,7 @@ s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.CoreDataTable/fr.
 s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.util.DataTableUtil/fr.openwide.core.wicket.more.markup.repeater.table.util.DataTableUtil/g
 s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.util.IDataTableFactory/fr.openwide.core.wicket.more.markup.repeater.table.builder.IDataTableFactory/g
 ```
- * The `DataTableBuilder` and related classes are now based on the `ISequenceProvider` instead of `IDataProvider`. You may still use `IDataProvider` as an input to the `DataTableBuilder` but your own implementations of some interfaces, such as
+ * The `DataTableBuilder` and related classes are now based on the `ISequenceProvider` instead of `IDataProvider`. You may still use `IDataProvider` as an input to the `DataTableBuilder` (it will be wrapped).
 
 ## External link checker
 
