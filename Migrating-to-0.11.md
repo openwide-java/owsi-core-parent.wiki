@@ -185,6 +185,10 @@ You should either:
  * Copy the old Audit base classes in your own project
  * Or (better) use the brand-new HistoryLog framework. See [[HistoryLog & Audit]] 
 
+## PasswordEncoder
+
+From now on, we use bcrypt method to encode new passwords. However, old passwords / hashes still use previous encryption method.
+
 ## SecurityPasswordRules
 
 SecurityPasswordRules is now a builder and provide a `Set<Rule>`.
