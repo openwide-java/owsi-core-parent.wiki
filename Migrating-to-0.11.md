@@ -252,22 +252,7 @@ FROM
 WHERE pc.conname ilike 'fk\_%' or pc.conname ilike '%_fkey'
 ORDER BY pclsc.relname;
 ```
- * The hash generated for unique constraints name has changed. Therefore, you will probably end up with duplicate unique constraints. After checking that this is effectively the case, you can use the following query to generate a cleanup script:
-```sql
-SELECT
-    'ALTER TABLE ' || pclsc.relname || ' DROP CONSTRAINT ' || pc.conname || ';'
-FROM 
-    (
-    SELECT
-         connamespace, conname, conrelid
-     FROM
-        pg_constraint
-    ) pc
-    JOIN pg_namespace pn ON pc.connamespace = pn.oid
-    JOIN pg_class pclsc ON pc.conrelid = pclsc.oid
-WHERE pc.conname ilike 'uk\_%'
-ORDER BY pclsc.relname;
-```
+ * The hash generated for unique constraints name has changed when using table level annotation (```uk_mykeyhash``` becomes ```ukmykeyhash```). Therefore, you will probably end up with duplicate unique constraints. After checking that this is effectively the case, you will need to identify them and create a cleanup script. To identify these constraints, you should search for ```@UniqueConstraint``` annotation references in your project.
  * If the application is old, you might even have a third naming scheme which you can detect with the following query:
 ```sql
 SELECT
