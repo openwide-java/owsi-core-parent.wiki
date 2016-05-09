@@ -2,6 +2,7 @@
 
 ## Release notes
 * [[Migrating to 0.11]]
+* [[Migrating to 0.12]]
 
 ## Howtos
 
