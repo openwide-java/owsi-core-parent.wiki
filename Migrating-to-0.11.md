@@ -41,40 +41,44 @@ External changes (libraries)
   * `fetch().fetchAll()` -> `fetchJoin().fetchAll()`
  * `query.map(keyExpression, valueExpression)` becomes `query.transform(GroupBy.groupBy(key).as(value))`
  * Be careful with `mapExpression.containsKey`. From QueryDSL 4 on (maybe before?), QueryDSL will *not* create a subquery, but instead will try doing a join in the main query, with mixed results (especially considering that Hibernate is notoriously buggy when it comes to cross-joins mixed with left/right/inner joins). To be safe, do not do this:
-```java
-new JPAQuery<MyEntity>(getEntityManager())
-.select(qMyEntity)
-.from(qMyEntity)
-.from(qMyOtherEntity)
-.where(qMyOtherEntity.mapProperty.containsKey(qMyEntity))
-.orderBy(qMyEntity.id.asc())
-.fetch();
-```
-But instead do this:
-```java
-new JPAQuery<MyEntity>(getEntityManager())
-.select(qMyEntity)
-.from(qMyEntity)
-.where(
-		JPAExpressions.selectOne()
+
+	```java
+	new JPAQuery<MyEntity>(getEntityManager())
+		.select(qMyEntity)
+		.from(qMyEntity)
 		.from(qMyOtherEntity)
 		.where(qMyOtherEntity.mapProperty.containsKey(qMyEntity))
-		.exists()
-)
-.orderBy(qMyEntity.id.asc())
-.fetch();
-```
+		.orderBy(qMyEntity.id.asc())
+		.fetch();
+	```
+	
+	But instead do this:
+	
+	```java
+	new JPAQuery<MyEntity>(getEntityManager())
+	.select(qMyEntity)
+		.from(qMyEntity)
+		.where(
+				JPAExpressions.selectOne()
+				.from(qMyOtherEntity)
+				.where(qMyOtherEntity.mapProperty.containsKey(qMyEntity))
+				.exists()
+		)
+		.orderBy(qMyEntity.id.asc())
+		.fetch();
+	```
 
 ## Hibernate
 
  * When using `javax.persistence.Index` with Hibernate, now the column names in columnList are *really* column names, not some mix-up of physical and logical names: if you had written myEmbeddable.myProperty_id, it becomes myEmbeddable_myProperty_id (or whatever name your column has)
  *  If you were using the deprecated datatype `org.hibernate.type.StringClobType`, then be sure to switch to `fr.openwide.core.jpa.hibernate.usertype.StringClobType` (as the former has been removed). Note that you may now use `fr.openwide.core.jpa.hibernate.usertype.StringClobType.TYPENAME` instead of duplicating the same inline String constant each time you need it.
  * The naming strategy system changed in Hibernate 5. You must now add this to your `configuration-private.properties`
-```
-hibernate.implicit_naming_strategy=fr.openwide.core.jpa.hibernate.model.naming.ImplicitNamingStrategyLegacyJpaComponentPathImpl
-hibernate.physical_naming_strategy=fr.openwide.core.jpa.hibernate.model.naming.PostgreSQLPhysicalNamingStrategyImpl
-hibernate.id.new_generator_mappings=false
-```
+
+	```
+	hibernate.implicit_naming_strategy=fr.openwide.core.jpa.hibernate.model.naming.ImplicitNamingStrategyLegacyJpaComponentPathImpl
+	hibernate.physical_naming_strategy=fr.openwide.core.jpa.hibernate.model.naming.PostgreSQLPhysicalNamingStrategyImpl
+	hibernate.id.new_generator_mappings=false
+	```
 
 ## Hibernate Search & Lucene
  * `SortField.STRING` is now `SortField.Type.STRING`
@@ -109,10 +113,11 @@ The project has been moved to [wicketstuff](https://github.com/wicketstuff/wique
  * change the `-4.0.xsd` schema to `-4.2.xsd` (Spring namespaces)
  * change the `-3.2.xsd` schema to `-4.0.xsd` (Spring Security namespaces) - obviously, you need to follow the order
  * in **every** `security:http` (even those related to simple REST API calls), you need to add:
-```xml
-<security:headers disabled="true"/>
-<security:csrf disabled="true"/>
-```
+
+	```xml
+	<security:headers disabled="true"/>
+	<security:csrf disabled="true"/>
+	```
 
 Internal changes
 ===
@@ -124,16 +129,17 @@ Internal changes
 ## Webapp
 
  * The `FormErrorDecoratorListener` has been pulled from various projets to OWSI-Core. Use OWSI-Core's version.
- * The `DataTableBuilder` and related classes have moved. You may use the following sed script to convert your source code. Just create a file, put the following snippet in there, then run `find . -type f -name '*.java' -print0 | xargs -0 sed -r -i -f ./thescriptfile`. Here's the content of this file: 
-```
-s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.DecoratedCoreDataTablePanel/fr.openwide.core.wicket.more.markup.repeater.table.DecoratedCoreDataTablePanel/g
-s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.DecoratedCoreDataTablePanel.AddInPlacement/fr.openwide.core.wicket.more.markup.repeater.table.DecoratedCoreDataTablePanel.AddInPlacement/g
-s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.builder.DataTableBuilder/fr.openwide.core.wicket.more.markup.repeater.table.builder.DataTableBuilder/g
-s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.AbstractCoreColumn/fr.openwide.core.wicket.more.markup.repeater.table.column.AbstractCoreColumn/g
-s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.CoreDataTable/fr.openwide.core.wicket.more.markup.repeater.table.CoreDataTable/g
-s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.util.DataTableUtil/fr.openwide.core.wicket.more.markup.repeater.table.util.DataTableUtil/g
-s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.util.IDataTableFactory/fr.openwide.core.wicket.more.markup.repeater.table.builder.IDataTableFactory/g
-```
+ * The `DataTableBuilder` and related classes have moved. You may use the following sed script to convert your source code. Just create a file, put the following snippet in there, then run `find . -type f -name '*.java' -print0 | xargs -0 sed -r -i -f ./thescriptfile`. Here's the content of this file:
+
+	```
+	s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.DecoratedCoreDataTablePanel/fr.openwide.core.wicket.more.markup.repeater.table.DecoratedCoreDataTablePanel/g
+	s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.DecoratedCoreDataTablePanel.AddInPlacement/fr.openwide.core.wicket.more.markup.repeater.table.DecoratedCoreDataTablePanel.AddInPlacement/g
+	s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.builder.DataTableBuilder/fr.openwide.core.wicket.more.markup.repeater.table.builder.DataTableBuilder/g
+	s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.AbstractCoreColumn/fr.openwide.core.wicket.more.markup.repeater.table.column.AbstractCoreColumn/g
+	s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.CoreDataTable/fr.openwide.core.wicket.more.markup.repeater.table.CoreDataTable/g
+	s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.util.DataTableUtil/fr.openwide.core.wicket.more.markup.repeater.table.util.DataTableUtil/g
+	s/fr.openwide.core.wicket.more.markup.html.repeater.data.table.util.IDataTableFactory/fr.openwide.core.wicket.more.markup.repeater.table.builder.IDataTableFactory/g
+	```
  * The `DataTableBuilder` and related classes are now based on the `ISequenceProvider` instead of `IDataProvider`. You may still use `IDataProvider` as an input to the `DataTableBuilder` (it will be wrapped).
  * A new interface was introduced in order to address code execution in a wicket context: `IWicketContextExecutor`. Here are the main consequences to existing applications:
    * An object of type `IWicketContextExecutor` is now available in the Spring context. You may `@Autowire` it in your own beans, or redefine it by overriding `fr.openwide.core.wicket.more.config.spring.AbstractWebappConfig.wicketContextExecutor(WebApplication)` in your own webapp configuration.
@@ -216,64 +222,68 @@ Configuration
 
  * Replace this : `hibernate.search.analyzer=org.hibernate.search.util.impl.PassThroughAnalyzer` with this `hibernate.search.analyzer=org.apache.lucene.analysis.core.KeywordAnalyzer`
  * The content of configuration-private.properties should be:
-```
-hibernate.implicit_naming_strategy=fr.openwide.core.jpa.hibernate.model.naming.ImplicitNamingStrategyLegacyJpaComponentPathImpl
-hibernate.physical_naming_strategy=fr.openwide.core.jpa.hibernate.model.naming.PostgreSQLPhysicalNamingStrategyImpl
-hibernate.id.new_generator_mappings=false
-```
+
+	```
+	hibernate.implicit_naming_strategy=fr.openwide.core.jpa.hibernate.model.naming.ImplicitNamingStrategyLegacyJpaComponentPathImpl
+	hibernate.physical_naming_strategy=fr.openwide.core.jpa.hibernate.model.naming.PostgreSQLPhysicalNamingStrategyImpl
+	hibernate.id.new_generator_mappings=false
+	```
 
 Database
 ===
 
  * You may have missing columns in the tables mapped to your `GenericLocalizedGenericListItem` entities. Please check them out.
  * The position in `GenericLocalizedGenericListItem`s is not nullable anymore. Execute this for each table:
-```
-update XXX set position=0 where position is null;
-```
+
+	```
+	update XXX set position=0 where position is null;
+	```
 
  * The hash generated for foreign key constraints name has changed. Therefore, you will probably end up with duplicate foreign keys. After checking that this is effectively the case, you can use the following query to generate a cleanup script:
-```sql
-SELECT
-	'ALTER TABLE ' || pclsc.relname || ' DROP CONSTRAINT ' || pc.conname || ';'
-FROM 
-    (
-    SELECT
-         connamespace,conname, unnest(conkey) as "conkey", unnest(confkey)
-          as "confkey" , conrelid, confrelid, contype
-     FROM
-        pg_constraint
-    ) pc
-    JOIN pg_namespace pn ON pc.connamespace = pn.oid
-    -- and pn.nspname = 'panmydesk4400'
-    JOIN pg_class pclsc ON pc.conrelid = pclsc.oid
-    JOIN pg_class pclsp ON      pc.confrelid = pclsp.oid
-    JOIN pg_attribute pac ON pc.conkey = pac.attnum    and pac.attrelid =       pclsc.oid
-    JOIN pg_attribute pap ON pc.confkey = pap.attnum and pap.attrelid = pclsp.oid
-WHERE pc.conname ilike 'fk\_%' or pc.conname ilike '%_fkey'
-ORDER BY pclsc.relname;
-```
+
+	```sql
+	SELECT
+		'ALTER TABLE ' || pclsc.relname || ' DROP CONSTRAINT ' || pc.conname || ';'
+	FROM 
+		(
+		SELECT
+			 connamespace,conname, unnest(conkey) as "conkey", unnest(confkey)
+			  as "confkey" , conrelid, confrelid, contype
+		 FROM
+			pg_constraint
+		) pc
+		JOIN pg_namespace pn ON pc.connamespace = pn.oid
+		-- and pn.nspname = 'panmydesk4400'
+		JOIN pg_class pclsc ON pc.conrelid = pclsc.oid
+		JOIN pg_class pclsp ON	  pc.confrelid = pclsp.oid
+		JOIN pg_attribute pac ON pc.conkey = pac.attnum	and pac.attrelid =	   pclsc.oid
+		JOIN pg_attribute pap ON pc.confkey = pap.attnum and pap.attrelid = pclsp.oid
+	WHERE pc.conname ilike 'fk\_%' or pc.conname ilike '%_fkey'
+	ORDER BY pclsc.relname;
+	```
  * The hash generated for unique constraints name has changed when using table level annotation (```uk_mykeyhash``` becomes ```ukmykeyhash```). Therefore, you will probably end up with duplicate unique constraints. After checking that this is effectively the case, you will need to identify them and create a cleanup script. To identify these constraints, you should search for ```@UniqueConstraint``` annotation references in your project.
  * If the application is old, you might even have a third naming scheme which you can detect with the following query:
-```sql
-SELECT
-	'ALTER TABLE ' || pclsc.relname || ' DROP CONSTRAINT ' || pc.conname || ';'
-FROM 
-    (
-    SELECT
-         connamespace,conname, unnest(conkey) as "conkey", unnest(confkey)
-          as "confkey" , conrelid, confrelid, contype
-     FROM
-        pg_constraint
-    ) pc
-    JOIN pg_namespace pn ON pc.connamespace = pn.oid
-    -- and pn.nspname = 'panmydesk4400'
-    JOIN pg_class pclsc ON pc.conrelid = pclsc.oid
-    JOIN pg_class pclsp ON      pc.confrelid = pclsp.oid
-    JOIN pg_attribute pac ON pc.conkey = pac.attnum    and pac.attrelid =       pclsc.oid
-    JOIN pg_attribute pap ON pc.confkey = pap.attnum and pap.attrelid = pclsp.oid
-WHERE char_length(pc.conname) = 18 and pc.conname ilike 'fk%'
-ORDER BY pclsc.relname;
-```
+
+	```sql
+	SELECT
+		'ALTER TABLE ' || pclsc.relname || ' DROP CONSTRAINT ' || pc.conname || ';'
+	FROM 
+		(
+		SELECT
+			 connamespace,conname, unnest(conkey) as "conkey", unnest(confkey)
+			  as "confkey" , conrelid, confrelid, contype
+		 FROM
+			pg_constraint
+		) pc
+		JOIN pg_namespace pn ON pc.connamespace = pn.oid
+		-- and pn.nspname = 'panmydesk4400'
+		JOIN pg_class pclsc ON pc.conrelid = pclsc.oid
+		JOIN pg_class pclsp ON  pc.confrelid = pclsp.oid
+		JOIN pg_attribute pac ON pc.conkey = pac.attnum	and pac.attrelid = pclsc.oid
+		JOIN pg_attribute pap ON pc.confkey = pap.attnum and pap.attrelid = pclsp.oid
+	WHERE char_length(pc.conname) = 18 and pc.conname ilike 'fk%'
+	ORDER BY pclsc.relname;
+	```
 
 Wicket Resource Security
 ===
