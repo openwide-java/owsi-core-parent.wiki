@@ -1,6 +1,6 @@
 This guide aims at helping OWSI-Core users migrate an application based on OWSI-Core 0.11 to OWSI-Core 0.12.
 
-In order to migrate from an older version of OWSI-Core, please refer to [[Migrating to 0.11]] first.
+**In order to migrate from an older version of OWSI-Core, please refer to [[Migrating to 0.11]] first.**
 
 External changes (libraries)
 ===
