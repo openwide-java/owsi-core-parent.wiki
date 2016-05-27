@@ -55,3 +55,4 @@ Internal changes
 		```
 		String result = wicketContextProvider.context(locale).run(someCallable);
 		```
+ * `IOneParameterConditionFactory`, `IOneParameterModelFactory`, `AbstractOneParameterConditionFactory` and `AbstractOneParameterModelFactory` have been deprecated and replaced by `IDetachableFactory` and `AbstractDetachableFactory`. See their respective Javadoc for more information on migrating existing code.
