@@ -164,13 +164,13 @@ Both immutable and mutable properties are now handled by `PropertyService`. See 
  * `ConfigurationLogger`: As previously it use _propertyNamesForInfoLogLevel_ property but it is based now on `PropertyService`. That's why all the properties you want to display must be registered in the `PropertyService`.
  * To display a warning message in case of `null` value while retrieving a property add the following entry in your log4j file: `log4j.logger.fr.openwide.core.spring.property.service.PropertyServiceImpl=DEBUG`.
 
-### 1st possibility: keeping the old school properties management
+### 1st option: keeping the old school properties management
 
 This case is not tested yet and is **not recommended**. Please, as much as possible, migrate to the `PropertyService`.
 
 Get the latest version of both `CoreConfigurer` and `AbstratParameterServiceImpl` (+ `IAbstratParameterService`) from the previous version of OWSI-Core and bring back all methods and attributs needed in your own `YourAppConfigurer` and `ParameterServiceImpl` (+ `IParameterService`).
 
-### 2nd (better) possibility: migrating to PropertyService
+### 2nd (better) option: migrating to PropertyService
 
 See [[PropertyService]]
 
