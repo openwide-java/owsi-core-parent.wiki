@@ -10,6 +10,9 @@ Internal changes
 
 ## Webapp
 
+ * `GenericEntityCollectionView` has been deprecated in favor of the more generic `CollectionView`. See `GenericEntityCollectionView`'s javadoc for information on migrating existing code.
+ * `SerializedItemCollectionView` has been deprecated in favor of the more generic `CollectionView`. See `SerializedItemCollectionView`'s javadoc for information on migrating existing code.
+ * `GenericEntity` collection models (`GenericEntityArrayListModel`, `GenericEntityTreeSetModel`, ...) have been deprecated in favor of the more generic `CollectionCopyModel`. See each older model's javadoc for information on migrating existing code.
  * `IWicketContextExecutor` has been deprecated in favor of the more flexible `IWicketContextProvider`. Here are the main consequences to existing applications:
    * An object of type `IWicketContextProvider` is now available in the Spring context. You may `@Autowire` it in your own beans, or redefine it by overriding `fr.openwide.core.wicket.more.config.spring.AbstractWebappConfig.wicketContextProvider(WebApplication)` in your own webapp configuration.
    * The signature of `fr.openwide.core.wicket.more.config.spring.AbstractWebappConfig.wicketContextExecutor(WebApplication)` has changed and is now `fr.openwide.core.wicket.more.config.spring.AbstractWebappConfig.wicketContextExecutor(IWicketContextProvider)`. It cannot be overridden anymore. Please override `fr.openwide.core.wicket.more.config.spring.AbstractWebappConfig.wicketContextProvider(WebApplication)` instead.
