@@ -4,3 +4,47 @@ External changes (libraries)
 ## Spring & Spring Security
 
  * change the `-4.0.xsd` schema to `-4.1.xsd` (Spring Security namespaces)
+ 
+Internal changes
+===
+
+## Webapp
+
+ * `IWicketContextExecutor` has been deprecated in favor of the more flexible `IWicketContextProvider`. Here are the main consequences to existing applications:
+   * An object of type `IWicketContextProvider` is now available in the Spring context. You may `@Autowire` it in your own beans, or redefine it by overriding `fr.openwide.core.wicket.more.config.spring.AbstractWebappConfig.wicketContextProvider(WebApplication)` in your own webapp configuration.
+   * The signature of `fr.openwide.core.wicket.more.config.spring.AbstractWebappConfig.wicketContextExecutor(WebApplication)` has changed and is now `fr.openwide.core.wicket.more.config.spring.AbstractWebappConfig.wicketContextExecutor(IWicketContextProvider)`. It cannot be overridden anymore. Please override `fr.openwide.core.wicket.more.config.spring.AbstractWebappConfig.wicketContextProvider(WebApplication)` instead.
+   * Classes extending `AbstractWicketRendererServiceImpl`, `AbstractNotificationContentDescriptorFactory`, `AbstractNotificationUrlBuilderServiceImpl`, `AbstractNotificationPanelRendererServiceImpl` must now provide a `IWicketContextProvider` to their super constructor instead of a `IWicketContextExecutor`.
+   * Classes extending `AbstractBackgroundWicketThreadContextBuilder` should instead rely on a `IWicketContextProvider`.
+   * Classes relying on a `IWicketContextExecutor` should instead rely on a`IWicketContextProvider`. Here are a few examples of code refactoring:
+
+		```
+		String result = wicketExecutor.runWithContext(
+			new Callable<String>() {
+				public String call() throws Exception {
+					return doSomethingThatRequiresAWicketContext();
+				}
+			},
+			locale
+		);
+		```
+	
+		becomes
+	
+		```
+		String result;
+		try (ITearDownHandle handle = wicketContextProvider.context(locale).open()) {
+			result = doSomethingThatRequiresAWicketContext();
+		}
+		```
+	
+		 And if you really must use a `Callable`:
+	
+		```
+		String result = wicketExecutor.runWithContext(someCallable, locale);
+		```
+	
+		becomes
+	
+		```
+		String result = wicketContextProvider.context(locale).run(someCallable);
+		```
