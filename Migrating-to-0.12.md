@@ -26,6 +26,48 @@ External changes (libraries)
 Internal changes
 ===
 
+## Security
+
+The unauthorized access mechanisms have been revamped, for more consistency:
+
+ * `AccessDeniedPage` is now accessed whenever a Wicket authorization error occurs.
+ * It is now clearer that `AccessDeniedPage` is **not** used when an anonymous user tries to access a protected resource.
+
+In order for you application to continue to work properly:
+
+ * You will need to add both `REQUEST` and `FORWARD` dispatchers to your Wicket application's filter mapping, so that Spring Security may forward requests when an access is denied.
+
+   This:
+   ```
+	<filter-mapping>
+		<filter-name>MyApplication</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+   ```
+
+   will have to become this:
+
+   ```
+	<filter-mapping>
+		<filter-name>MyApplication</filter-name>
+		<url-pattern>/*</url-pattern>
+		<dispatcher>REQUEST</dispatcher>
+		<dispatcher>FORWARD</dispatcher>
+	</filter-mapping>
+   ```
+ * If you overrode the default exception mapper, and you did not extent `CoreDefaultExceptionMapper` you may want to add this at the very top of your `map` method, outside of any `try` block:
+
+   ```
+		if (e instanceof AuthorizationException) {
+			throw new AccessDeniedException("Access denied by Wicket's security layer", e);
+		}
+   ```
+
+   This will translate a wicket exception into something Spring Security can understand.
+
+ * If you overrode the default exception mapper, and you **did** extent `CoreDefaultExceptionMapper`, beware that your call to `super.map(e)` may now throw an `org.springframework.security.access.AccessDeniedException` which should not be caught. Ensure this call is made outside of a `try` block.
+
+
 ## Webapp
 
  * `GenericEntityCollectionView` has been deprecated in favor of the more generic `CollectionView`. See `GenericEntityCollectionView`'s javadoc for information on migrating existing code.
