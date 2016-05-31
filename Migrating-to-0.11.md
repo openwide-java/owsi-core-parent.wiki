@@ -132,6 +132,15 @@ Internal changes
 
 ## Webapp
 
+ * The JQPlot/WQPlot dependency has been moved to a separate module. If you were using JQPlot/WQPlot, add this to your webapp's dependencies:
+
+   ```
+		<dependency>
+			<groupId>fr.openwide.core.components</groupId>
+			<artifactId>owsi-core-component-wicket-more-jqplot</artifactId>
+			<version>${owsi-core.version}</version>
+		</dependency>
+   ```
  * The `FormErrorDecoratorListener` has been pulled from various projets to OWSI-Core. Use OWSI-Core's version.
  * The `DataTableBuilder` and related classes have moved. You may use the following sed script to convert your source code. Just create a file, put the following snippet in there, then run `find . -type f -name '*.java' -print0 | xargs -0 sed -r -i -f ./thescriptfile`. Here's the content of this file:
 
