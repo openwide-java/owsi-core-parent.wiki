@@ -55,7 +55,7 @@ In order for you application to continue to work properly:
 		<dispatcher>FORWARD</dispatcher>
 	</filter-mapping>
    ```
- * If you overrode the default exception mapper, and you did not extent `CoreDefaultExceptionMapper` you may want to add this at the very top of your `map` method, outside of any `try` block:
+ * If you overrode the default exception mapper, and you did not extend `CoreDefaultExceptionMapper` you may want to add this at the very top of your `map` method, outside of any `try` block:
 
    ```
 		if (e instanceof AuthorizationException) {
