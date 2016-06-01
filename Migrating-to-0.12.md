@@ -32,6 +32,7 @@ The unauthorized access mechanisms have been revamped, for more consistency:
 
  * `AccessDeniedPage` is now accessed whenever a Wicket authorization error occurs.
  * It is now clearer that `AccessDeniedPage` is **not** used when an anonymous user tries to access a protected resource.
+ * OWSI-Core's own redirection mechanism has been deprecated in favor of more standard ones (Wicket's and Spring Security's). On this particular subject, see [[UI Redirecting]].
 
 In order for you application to continue to work properly:
 

@@ -28,6 +28,7 @@
 ### UI
 
 * [[UI Links]] (TODO YRO)
+* [[UI Redirecting]]
 * [[UI IE8Support]] (TODO YRO)
 * [[UI Models]] (TODO YRO)
 * [[UI Displaying Collections]] (TODO YRO)
