@@ -312,16 +312,30 @@ However, since `DropDownChoice` may now use Wicket Resources to fetch data:
 1. We need a security context for some of the resources (e.g. to retrieve current authenticated user, or to prevent some users to access that resource)
 2. We need to take care of which resources are publicly accessible
 
-That's why you should now use `intercept-url` to protect resources: 
+That's why you should now use `intercept-url` to protect resources. Add something like this before your default `security:http`:
 
 ```xml
-<security:intercept-url pattern="/wicket/resource/fr.openwide.core.myapp.web.application.common.template.js.*/**" access="hasRole('ROLE_ANONYMOUS')" />
-<security:intercept-url pattern="/wicket/resource/fr.openwide.core.myapp.web.application.common.template.styles.*/**" access="hasRole('ROLE_ANONYMOUS')" />
-<security:intercept-url pattern="/wicket/resource/fr.openwide.core.myapp.web.application.*/**" access="hasRole('ROLE_AUTHENTICATED')" />
-<security:intercept-url pattern="/wicket/resource/**" access="hasRole('ROLE_ANONYMOUS')" />
+	<!-- An entry point to respond with a 403 error if Spring Security wants the user to log in.
+		Useful in situations where loging in is not an option, such as when serving CSS.
+	 -->
+	<bean id="entryPoint403" class="org.springframework.security.web.authentication.Http403ForbiddenEntryPoint"/>
+
+	<security:http request-matcher="regex"
+			pattern="^/wicket/resource/.*"
+			create-session="never" entry-point-ref="entryPoint403" authentication-manager-ref="authenticationManager"
+			auto-config="false" use-expressions="true">
+		<security:headers disabled="true"/>
+		<security:csrf disabled="true"/>
+		
+		<security:intercept-url pattern="^/wicket/resource/fr.openwide.core.basicapp.web.application.common.template.js.[^/]+.*" access="hasRole('ROLE_ANONYMOUS')" />
+		<security:intercept-url pattern="^/wicket/resource/fr.openwide.core.basicapp.web.application.common.template.styles.[^/]+.*" access="hasRole('ROLE_ANONYMOUS')" />
+		<security:intercept-url pattern="^/wicket/resource/fr.openwide.core.basicapp.web.application.common.template.images.[^/]+.*" access="hasRole('ROLE_ANONYMOUS')" />
+		<security:intercept-url pattern="^/wicket/resource/fr.openwide.core.basicapp.web.application.[^/]+.*" access="hasRole('ROLE_AUTHENTICATED')" />
+		<security:intercept-url pattern="^/wicket/resource/.*" access="hasRole('ROLE_ANONYMOUS')" />
+	</security:http>
 ```
 
-Please note that, if you have to make some other resources publicly available (for example on the login page), you should change the above to suit your needs. As is, only JS files, CSS files and Resources defined in OWSI-Core are made publicly available.
+Please note that, if you have to make some other resources publicly available (for example on the login page), you should change the above to suit your needs. As is, only JS files, CSS files, static image files and Resources defined in packages other than those of you app (OWSI-Core, various dependencies like Select2) are made publicly available.
 
 Ajax confirm link builder
 ===
