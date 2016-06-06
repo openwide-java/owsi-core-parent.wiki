@@ -11,8 +11,7 @@ When some page is accessed, but the current user has no right to access it (eith
 `AccessDeniedException`s are thrown:
 
  * When Spring Security detects an unauthenticated access (access to a page without authorization while being unauthenticated).
- * When Spring Security detects an unauthorized access.
- * When an `AuthorizationException` is caught by the `CoreDefaultExceptionMapper`.
+ * When a Wicket's `AuthorizationException` is caught by the `CoreDefaultExceptionMapper`.
 
 ## Customizing the general behavior
 
