@@ -129,6 +129,7 @@ Internal changes
 ## Core
 
  * @PermissionObject has been moved to package `fr.openwide.core.commons.util.security`. Run the following command from the root of you project to update your imports: `find . -type f -name '*.java' -print0 | xargs -0 sed -r -i 's/fr.openwide.core.jpa.business.generic.annotation.PermissionObject/fr.openwide.core.commons.util.security.PermissionObject/g'`
+ * `TransactionSynchronizationTaskManagerServiceImpl` now executes `afterRollback` on tasks implementing it in **reverse** order. See https://github.com/openwide-java/owsi-core-parent/commit/b431545ce20c8c5a182617e7e93b9f044086d4b1
 
 ## Webapp
 
