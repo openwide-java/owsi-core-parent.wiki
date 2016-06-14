@@ -226,3 +226,22 @@ Use `StreamModel<T> mySteamModel = StreamModel.of(IModel<? extends Iterable<T>> 
 TODO YRO
 
 TODO YRO mention that these models should not be used directly as a more high-level feature is available with the BindableModels (when they'll be implemented in OWSI-Core)
+
+# Debugging
+
+Sometimes, you've got models that are not detached properly, but you simply don't know which ones. You just know that, on the next rendering of you page, everything explodes with a `org.hibernate.LazyInitializationException`. In that case, you've got to dig up a bit, and this chapter aims at helping you doing just that.
+
+## Built-in logs
+
+`GenericEntityModel` and `AbstractThreadSafeLoadableDetachableModel` (plus its subclasses) provide built-in logging when attached values are suspiciously serialized.
+
+They show:
+
+ * The currently attached value at WARN level
+ * A stacktrace of the latest attach operation on this model at DEBUG level (don't use this level in production environment: it involves aggressive stacktrace recording)
+
+## Breakpoints
+
+If the above logs are not enough (and they should), you may still use breakpoints.
+
+Just put your breakpoints inside the `if` in `GenericEntityModel#writeObject` or `AbstractThreadSafeLoadableDetachableModel#writeObject`. In the stack will appear several `writeObject0` methods: inspect those and the `arg0` parameter to determine the chain of objects that lead to the incorrect serialization of your model. You will then probably have to fix one of this object by adding a missing `detach` somewhere.
