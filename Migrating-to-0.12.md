@@ -33,7 +33,7 @@ Internal changes
   * `GenericEntityReference.getEntityClass()` became `GenericEntityReference.getType()`
   * `HistoryValue.getEntityReference()` became `HistoryValue.getReference()`
   * This could cause column name changes in your schema
-  * See commit 3317361 for details
+  * See https://github.com/openwide-java/owsi-core-parent/commit/33173617a905bdb110ee840acdad46fd20127b7f for details
 
 ## Security
 
