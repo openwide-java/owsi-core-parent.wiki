@@ -26,6 +26,15 @@ External changes (libraries)
 Internal changes
 ===
 
+## Core
+
+ * Some classes' attributes have been renamed:
+  * `GenericEntityReference.getEntityId()` became `GenericEntityReference.getId()`
+  * `GenericEntityReference.getEntityClass()` became `GenericEntityReference.getType()`
+  * `HistoryValue.getEntityReference()` became `HistoryValue.getReference()`
+  * This could cause column name changes in your schema
+  * See commit 3317361 for details
+
 ## Security
 
 The unauthorized access mechanisms have been revamped, for more consistency:
@@ -34,7 +43,7 @@ The unauthorized access mechanisms have been revamped, for more consistency:
  * It is now clearer that `AccessDeniedPage` is **not** used when an anonymous user tries to access a protected resource.
  * OWSI-Core's own redirection mechanism has been deprecated in favor of more standard ones (Wicket's and Spring Security's). On this particular subject, see [[UI Redirecting]].
 
-In order for you application to continue to work properly:
+In order for your application to continue to work properly:
 
  * You will need to add both `REQUEST` and `FORWARD` dispatchers to your Wicket application's filter mapping, so that Spring Security may forward requests when an access is denied.
 
