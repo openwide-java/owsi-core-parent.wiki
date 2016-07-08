@@ -128,7 +128,7 @@ Internal changes
 
 ## Core
 
- * @PermissionObject has been moved to package `fr.openwide.core.commons.util.security`. Run the following command from the root of you project to update your imports: `find . -type f -name '*.java' -print0 | xargs -0 sed -r -i 's/fr.openwide.core.jpa.business.generic.annotation.PermissionObject/fr.openwide.core.commons.util.security.PermissionObject/g'`
+ * @PermissionObject has been moved to package `fr.openwide.core.commons.util.security`. Run the following command from the root of your project to update your imports: `find . -type f -name '*.java' -print0 | xargs -0 sed -r -i 's/fr.openwide.core.jpa.business.generic.annotation.PermissionObject/fr.openwide.core.commons.util.security.PermissionObject/g'`
  * `TransactionSynchronizationTaskManagerServiceImpl` now executes `afterRollback` on tasks implementing it in **reverse** order. See https://github.com/openwide-java/owsi-core-parent/commit/b431545ce20c8c5a182617e7e93b9f044086d4b1
 
 ## Webapp
@@ -142,7 +142,7 @@ Internal changes
 			<version>${owsi-core.version}</version>
 		</dependency>
    ```
- * The `FormErrorDecoratorListener` has been pulled from various projets to OWSI-Core. Use OWSI-Core's version.
+ * The `FormErrorDecoratorListener` has been pulled from various projects to OWSI-Core. Use OWSI-Core's version.
  * The `DataTableBuilder` and related classes have moved. You may use the following sed script to convert your source code. Just create a file, put the following snippet in there, then run `find . -type f -name '*.java' -print0 | xargs -0 sed -r -i -f ./thescriptfile`. Here's the content of this file:
 
 	```
@@ -171,18 +171,18 @@ Related to the new `PropertyService`: you also have to use `JpaExternalLinkCheck
 Both immutable and mutable properties are now handled by `PropertyService`. See [[PropertyService]] to use it in your app.
 
  * `CoreConfigurer`: getter methods are deprecated and redirect to `propertyService`. Utility methods are also deprecated.
- * `AbstratParameterServiceImpl`: getter and setter methods are depreacted and redirect to `propertyService`. Utility methods are also deprecated.
+ * `AbstratParameterServiceImpl`: getter and setter methods are deprecated and redirect to `propertyService`. Utility methods are also deprecated.
 
 **Important notes**
  * Properties wrapping a date (or a date time) and registered in `PropertyService` must respect the following format 'yyyy-MM-dd' (or 'yyyy-MM-dd HH:mm(:ss)'). See `StringDateConverter` and `StringDateTimeConverter`.
- * `ConfigurationLogger`: As previously it use _propertyNamesForInfoLogLevel_ property but it is based now on `PropertyService`. That's why all the properties you want to display must be registered in the `PropertyService`.
- * To display a warning message in case of `null` value while retrieving a property add the following entry in your log4j file: `log4j.logger.fr.openwide.core.spring.property.service.PropertyServiceImpl=DEBUG`.
+ * `ConfigurationLogger`: As previously it uses _propertyNamesForInfoLogLevel_ property but it is based now on `PropertyService`. That's why all the properties you want to display must be registered in the `PropertyService`.
+ * To display a warning message in case of `null` value while retrieving a property, add the following entry in your log4j file: `log4j.logger.fr.openwide.core.spring.property.service.PropertyServiceImpl=DEBUG`.
 
 ### 1st option: keeping the old school properties management
 
 This case is not tested yet and is **not recommended**. Please, as much as possible, migrate to the `PropertyService`.
 
-Get the latest version of both `CoreConfigurer` and `AbstratParameterServiceImpl` (+ `IAbstratParameterService`) from the previous version of OWSI-Core and bring back all methods and attributs needed in your own `YourAppConfigurer` and `ParameterServiceImpl` (+ `IParameterService`).
+Get the latest version of both `CoreConfigurer` and `AbstractParameterServiceImpl` (+ `IAbstractParameterService`) from the previous version of OWSI-Core and bring back all methods and attributes needed in your own `YourAppConfigurer` and `ParameterServiceImpl` (+ `IParameterService`).
 
 ### 2nd (better) option: migrating to PropertyService
 
@@ -336,7 +336,7 @@ That's why you should now use `intercept-url` to protect resources. Add somethin
 	</security:http>
 ```
 
-Please note that, if you have to make some other resources publicly available (for example on the login page), you should change the above to suit your needs. As is, only JS files, CSS files, static image files and Resources defined in packages other than those of you app (OWSI-Core, various dependencies like Select2) are made publicly available.
+Please note that, if you have to make some other resources publicly available (for example on the login page), you should change the above to suit your needs. As is, only JS files, CSS files, static image files and Resources defined in packages other than those of your app (OWSI-Core, various dependencies like Select2) are made publicly available.
 
 Ajax confirm link builder
 ===
