@@ -131,6 +131,8 @@ In order for your application to continue to work properly:
 
   Now, the entry point is `LinkDescriptorBuilder#start()`, followed by various stuff around parameters, and finally a call to one of the build methods: `page`, `resource`, or `imageResource`.
 
+  The old syntax is still valid, but has been deprecated and will be removed in the future.
+
   So something that we previously wrote this way:
 
   ```
