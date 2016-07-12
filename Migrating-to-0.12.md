@@ -7,7 +7,7 @@ Tools
 
 ## Animal sniffer
 
-[Animal sniffer](http://www.mojohaus.org/animal-sniffer/animal-sniffer-maven-plugin/) JDK level validation is now enabled by default. This will probably force you to use JDK7 to build your project.
+JDK level validation using [Animal sniffer](http://www.mojohaus.org/animal-sniffer/animal-sniffer-maven-plugin/) is now enabled by default. This will probably force you to use JDK7 to build your project.
 
 If the default JDK version (1.7) does not suit you, you should:
 
