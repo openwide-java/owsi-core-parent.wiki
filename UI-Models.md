@@ -227,7 +227,7 @@ TODO YRO
 
 TODO YRO mention that these models should not be used directly as a more high-level feature is available with the BindableModels (when they'll be implemented in OWSI-Core)
 
-# Debugging
+# Troubleshooting
 
 Sometimes, you've got models that are not detached properly, but you simply don't know which ones. You just know that, on the next rendering of you page, everything explodes with a `org.hibernate.LazyInitializationException`. In that case, you've got to dig up a bit, and this chapter aims at helping you doing just that.
 
