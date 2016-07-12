@@ -154,7 +154,7 @@ In order for your application to continue to work properly:
   For existing projects, [this perl script](https://gist.github.com/fenrhil/6c84547f5374dac59aa93caa4ef7c670) may help. Execute it this way from your project root:
 
   ```
-  find . -name '*.java' | xargs -n 1 -I{} bash -c 'TMP="$(mktemp)" ; perl -- ../linkdescriptorbuilder.pl "{}" > $TMP ; diff -Zq "$TMP" {} >/dev/null || mv "$TMP" {}'
+  find . -name '*.java' | xargs -n 1 -I{} bash -c 'TMP="$(mktemp)" ; perl -- ../linkdescriptorbuilder_migrate.pl "{}" > $TMP ; diff -Zq "$TMP" {} >/dev/null || mv "$TMP" {}'
   ```
 
   It will try its best to convert most uses of `new LinkDescriptorBuilder` to `LinkDescriptorBuilder.start()`, converting early target definitions to late target definitions in the process. It should leave compilation errors wherever the conversion was not easy enough, so you can detect the places where you should edit code manually.
