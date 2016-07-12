@@ -125,3 +125,34 @@ In order for your application to continue to work properly:
 		String result = wicketContextProvider.context(locale).run(someCallable);
 		```
  * `IOneParameterConditionFactory`, `IOneParameterModelFactory`, `AbstractOneParameterConditionFactory` and `AbstractOneParameterModelFactory` have been deprecated and replaced by `IDetachableFactory` and `AbstractDetachableFactory`. See their respective Javadoc for more information on migrating existing code.
+ * `LinkDescriptorBuilder`'s syntax changed slightly.
+
+  Previously, the entry point to building a link descriptor was `LinkDescriptorBuilder#LinkDescriptorBuilder()`, which was followed by a call to determine the type of the target, then various stuff around parameters, and finally a call to the `build()` method.
+
+  Now, the entry point is `LinkDescriptorBuilder#start()`, followed by various stuff around parameters, and finally a call to one of the build methods: `page`, `resource`, or `imageResource`.
+
+  So something that we previously wrote this way:
+
+  ```
+      public static final IOneParameterLinkDescriptorMapper<IPageLinkDescriptor, User> MAPPER =
+              new LinkDescriptorBuilder().page(MyPage.class)
+                      .model(User.class).map("id").permission(READ)
+                      .build();
+  ```
+
+  ... will now have to be written this way:
+
+  ```
+      public static final IOneParameterLinkDescriptorMapper<IPageLinkDescriptor, User> MAPPER =
+              LinkDescriptorBuilder.start()
+                      .model(User.class).map("id").permission(READ)
+                      .page(MyPage.class);
+  ```
+
+  For existing projects, [this perl script](https://gist.github.com/fenrhil/6c84547f5374dac59aa93caa4ef7c670) may help. Execute it this way from your project root:
+
+  ```
+  find . -name '*.java' | xargs -n 1 -I{} bash -c 'TMP="$(mktemp)" ; perl -- ../linkdescriptorbuilder.pl "{}" > $TMP ; diff -Zq "$TMP" {} >/dev/null || mv "$TMP" {}'
+  ```
+
+  It will try its best to convert most uses of `new LinkDescriptorBuilder` to `LinkDescriptorBuilder.start()`, converting early target definitions to late target definitions in the process. It should leave compilation errors wherever the conversion was not easy enough, so you can detect the places where you should edit code manually.
