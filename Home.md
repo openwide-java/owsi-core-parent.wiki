@@ -27,12 +27,12 @@
 
 ### UI
 
-* [[UI Links]] (TODO YRO)
+* [[UI Links]]
 * [[UI Redirecting]]
-* [[UI IE8Support]] (TODO YRO)
+* [[UI IE8Support]] (TODO)
 * [[UI Models]] (TODO YRO)
 * [[UI Displaying Collections]]
-* [[UI User Actions]] (TODO YRO)
+* [[UI User Actions]] (TODO)
 * [[UI Forms]] (TODO)
 * [[UI Charts and plots]]
 
@@ -48,9 +48,9 @@
 ### Backend
 
 * [[PropertyService]]
-* [[E-mail notifications]]
+* [[E-mail notifications]] (TODO)
 * [[HistoryLog & Audit]]
-* [[DifferenceService]] (TODO YRO)
+* [[DifferenceService]] (TODO)
 * [[TaskExecutor]]
 * [[ExternalLinkChecker]]
 
