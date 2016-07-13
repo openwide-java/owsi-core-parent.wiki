@@ -244,7 +244,7 @@ public class MyPage extends MainTemplate {
 		super(parameters);
 		
 		IModel<Customer> customerListModel = CollectionCopyModel.custom(
-				Supplers2.<Customer>arrayList(), GenericEntityModel.<Customer>factory()
+				Supplers2.<Customer>arrayListAsList(), GenericEntityModel.<Customer>factory()
 		);
 		
 		MAPPER.map(customerListModel)
