@@ -16,6 +16,9 @@ If the default JDK version (1.7) does not suit you, you should:
 
 If this is somehow impossible and you want to disable these checks completely, you should disable the Animal Sniffer execution with id "check-java-version".
 
+## Bindings & code processors
+There has been [some changes](https://github.com/openwide-java/owsi-core-parent/commit/0fadc462b451d7eed883f0de0bcdf6bb47308eb1) regarding code processors. You will have to replace the goals of your processors: instead of "generate-sources", use "generate-sources generate-test-sources".
+
 External changes (libraries)
 ===
 
