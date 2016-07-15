@@ -22,7 +22,7 @@
 * Hibernate
  * [[Hibernate mappings]] (TODO)
  * [[HibernateInterceptors]]
-* [[Hibernate Search & Lucene]]
+* [[Hibernate Search & Lucene]] (TODO)
 * [[Cronjobs]]
 
 ### UI
