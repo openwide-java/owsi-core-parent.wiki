@@ -181,6 +181,10 @@ Caches are not updated magically when you bypass the `IBindableModel` and write 
 
 If you have to do such things, make sure that you call `IBindableModel#readAllUnder()` afterwards.
 
+## `CollectionCopyModel` and `MapCopyModel`
+
+TODO YRO
+
 ## `AbstractReadOnlyModel`
 
 TODO YRO
@@ -207,8 +211,11 @@ If you want to persist your changes in database, then you should provide a metho
 
 If you just want a cache that spans multiple requests, then `CollectionCopyModel` or `MapCopyModel` might be what you're looking for. See further down this page for more information.
 
-
 # Utilities
+
+## CompositeSortModel
+
+TODO YRO
 
 ## `StreamModel`
 
@@ -221,7 +228,7 @@ Use `StreamModel<T> mySteamModel = StreamModel.of(IModel<? extends Iterable<T>> 
  * Get a `IModel` which provides the elements in a specific collection type: `mySteamModel.collect(Supplier<? extends C> supplier)`
  * Combine all of the above : `mySteamModel.concat(IModel<? extends Iterable<? extends T>> firstModel, IModel<? extends Iterable<? extends T>>... otherModels).map(Function<T, S> function).collect(Supplier<? extends C> supplier)`
 
-## `WorkingCopyModel`, `CollectionCopyModel` and `MapCopyModel`
+## `WorkingCopyModel`, `CollectionWorkingCopyModel` and `MapWorkingCopyModel`
 
 TODO YRO
 
