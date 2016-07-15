@@ -3,10 +3,56 @@ A reasonable, transparent IE8 support can be achieved in a Wicket application th
 Obviously, you'll still run into bugs and limitations due to IE8 being... IE8. But the most visible issues will be gone.
 
 
-## 1. Add specific CSS
+## 1. Add IE8-specific CSS
+Put these files beside your `StylesLessCssResourceReference.java`:
+
+`IE8AndLesserLessCssResourceReference.java`:
+```java
+public final class IE8AndLesserLessCssResourceReference extends LessCssResourceReference {
+
+	private static final long serialVersionUID = 4656765761895221782L;
+
+	private static final IE8AndLesserLessCssResourceReference INSTANCE = new IE8AndLesserLessCssResourceReference();
+
+	private IE8AndLesserLessCssResourceReference() {
+		super(IE8AndLesserLessCssResourceReference.class, "ie8-and-lesser.less");
+	}
+
+	public static IE8AndLesserLessCssResourceReference get() {
+		return INSTANCE;
+	}
+
+}
+```
+
+`ie8-and-lesser.less`:
+```less
+@import "@{scope-core-bs3}bootstrap/variables.less";
+@import "@{scope-core-bs3}bootstrap/override/variables.less";
+@import "variables.less";
+
+.placeholder { // Added by the "placeholder" jquery polyfill plugin. See jquery.placeholder.js
+	color: @input-color-placeholder;
+}
+
+.btn-icon-only.btn-placeholder, .btn-placeholder {
+	visibility: hidden;
+}
+
+/* Put any IE8-specific CSS here */
+
+```
 
 ## 2. Add global listeners
 
+Add this in your Wicket Application's `init` method:
+
+```java
+IELegacySupport.init(this);
+```
+
+With `IELegacySupport.java` being:
+```java
 public final class IELegacySupport {
 	
 	private IELegacySupport() {
@@ -99,3 +145,4 @@ public final class IELegacySupport {
 	}
 	
 }
+```
