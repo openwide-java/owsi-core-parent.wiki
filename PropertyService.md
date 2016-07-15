@@ -1,7 +1,7 @@
 ## About
 
 The PropertyService gets and sets the values for your application's properties in a typesafe manner.
-These might be stored in `*.properties` file (beging "immutable" properties) or in database ("mutable" properties).
+These might be stored in `*.properties` files (being "immutable" properties) or in database ("mutable" properties).
 
 ## Architecture
 
