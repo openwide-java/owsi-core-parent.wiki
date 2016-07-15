@@ -6,21 +6,48 @@ TODO
 
 ## Special cases
 
-### `IDataProvider`, `ISequenceProvider`
+### Collections
 
-TODO YRO
+For details about how to display collections, and some tips about how to choose the correct interface for accessing you collection data, see [[UI-Displaying Collections]].
 
-Please note that in most cases, you should not have to implement an `ISequenceProvider` yourself: simply implementing an `IDataProvider` should do the job. This interface is available for very specific features, such as caching collection elements as implemented in `CollectionCopyModel`.
+#### `IDataProvider`, `ISequenceProvider`
 
-### `ICollectionModel`, `IMapModel`
+Both `IDataProvider` and `ISequenceProvider` are interfaces designed to provide access to large datasets, with built-in paging.
 
-TODO YRO
+They 
+
+They mainly differ in the way they wrap elements into models. `IDataProvider` exposes a `Iterator<T> iterator(long, long)` method and a `IModel<T> model(T)` method that must be called by clients. This works, but causes trouble when `IDataProvider` implementor wants to always return the same model for the same element (for example because the model carries more mutable information than just a reference to the element).
+
+`ISequenceProvider` solves the issue by directly returning a `Iterator<IModel<T>> iterator(long, long)`. This gives more flexibility to implementors and changes next to nothing (save the interface) for clients.
+
+Please note that in most cases, you should not have to implement an `ISequenceProvider` yourself: simply implementing an `IDataProvider` should do the job. This interface is available for very specific features, such as those implemented in `CollectionCopyModel`.
+
+#### `ICollectionModel`, `IMapModel`
+
+Those interfaces are implemented by models that:
+
+ * provide access to a collection or a map
+ * implement `ISequenceProvider` so as to always return the same model to wrap the same collection/map element
+ * optionally, provide write operations (`add`/`put`, `clear`, ...)
+ 
+Those implementations are noteworthy:
+
+ * `CollectionCopyModel`
+ * `CollectionMapModel`
+ * `ReadOnlyCollectionModel`
+ * `ReadOnlyMapModel`
+
+See below on this page for details.
 
 # Main use cases
 
+## `GenericEntityModel`
+
+TODO
+
 ## `BindingModel`
 
-TODO YRO
+TODO
 
 ## `IBindableModel` et al.
 
@@ -183,11 +210,38 @@ If you have to do such things, make sure that you call `IBindableModel#readAllUn
 
 ## `CollectionCopyModel` and `MapCopyModel`
 
-TODO YRO
+`CollectionCopyModel` and `MapCopyModel` are simply put, models to store your collections or maps directly in your page, with no persistence.
+
+They provide two main features:
+
+ * they always copy the collection/map when `setObject` is called (hence the name). So even if some one calls `setObject` with an immutable collection as a parameter, the collection returned by `getObject` will still be mutable.
+ * upon detach, they do not reference the collection or its elements directly, but they wrap the elements in models so that each element is detached correctly. This is especially useful when handling collections of `GenericEntity`, that should never be serialized with the page.
+
+Both models require two things when they're created: a mean of instantiating a new empty collection/map (a `Supplier`), and a mean of instantiating the model that will wrap an element (a `Function<T, IModel<T>>`).
+
+Here are some examples:
+
+```java
+ICollectionModel<?, Set<MyEntity>> myEntitySetModel =
+		CollectionCopyModel.custom(Suppliers2.<MyEntity>hashSetAsSet(), GenericEntityModel.<MyEntity>factory())
+```
+
+```java
+ICollectionModel<?, SortedSet<MyEnum>> myEnumSortedSetModel =
+		CollectionCopyModel.serializable(Suppliers2.treeSetAsSortedSet(MyEnumComparator.get()));
+```
+
+```java
+IMapModel<?, ?, Map<MyEntity, String>> myEntityToStringModel = MapCopyModel.custom(
+		Suppliers2.<MyEntity, String>hashMapAsMap(),
+		GenericEntityModel.<MyEntity>factory(),
+		Models.<String>serializableModelFactory()
+);
+```
 
 ## `AbstractReadOnlyModel`
 
-TODO YRO
+TODO
 
 ## `LoadableDetachableModel` and `LoadableDetachableDataProvider`
 
@@ -215,7 +269,7 @@ If you just want a cache that spans multiple requests, then `CollectionCopyModel
 
 ## CompositeSortModel
 
-TODO YRO
+TODO
 
 ## `StreamModel`
 
@@ -230,9 +284,9 @@ Use `StreamModel<T> mySteamModel = StreamModel.of(IModel<? extends Iterable<T>> 
 
 ## `WorkingCopyModel`, `CollectionWorkingCopyModel` and `MapWorkingCopyModel`
 
-TODO YRO
+These model wrap two other models: a reference model and a "copy" model. They delegate read and write access to the copy model, while providing additional methods to *write* from the copy to the reference and *read* from the reference to the copy.
 
-TODO YRO mention that these models should not be used directly as a more high-level feature is available with the BindableModels (when they'll be implemented in OWSI-Core)
+These models should not be used directly as a more high-level feature is available with the `BindableModel` described above.
 
 # Troubleshooting
 

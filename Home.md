@@ -30,7 +30,7 @@
 * [[UI Links]]
 * [[UI Redirecting]]
 * [[UI IE8Support]]
-* [[UI Models]] (TODO YRO)
+* [[UI Models]] (TODO)
 * [[UI Displaying Collections]]
 * [[UI User Actions]] (TODO)
 * [[UI Forms]] (TODO)
