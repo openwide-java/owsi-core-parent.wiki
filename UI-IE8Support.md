@@ -1,7 +1,6 @@
 A reasonable, transparent IE8 support can be achieved in a Wicket application the following way.
 
-Obviously, you'll still run into bugs and limitations due to IE8 being... IE8. But the most visible issues will be gone.
-
+Obviously, you'll still run into slowdowns, bugs and limitations due to IE8 being IE8. But the most visible issues will be gone.
 
 ## 1. Add IE8-specific CSS
 Put these files beside your `StylesLessCssResourceReference.java`:
