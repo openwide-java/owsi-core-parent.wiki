@@ -265,6 +265,27 @@ The main advantage of `ListView` is that you don't need to define a specific mod
 
 `ListView` and `IndexedItemListView` should be used very rarely, and only if you really know what you're doing.
 
+## Adding or removing items using Ajax without refreshing the whole collection view
+
+Wicket, by default, only allows to add or remove items using Ajax to a collection view by refreshing the whole view.
+
+If, for some reason, you don't want to refresh pre-existing, unremoved items, you may use `fr.openwide.core.wicket.more.ajax.AjaxListeners.refreshNewAndRemovedItems(IRefreshableOnDemandRepeater)`:
+
+```java
+AjaxListeners.add(
+		target,
+		AjaxListeners.refreshNewAndRemovedItems(repeater)
+);
+```
+
+There are some constraints, though:
+
+ * `repeater` must implement `IRefreshableOnDemandRepeater` (that's the case for most view provided in OWSI-Core)
+ * both the repeater's parent and the repeater's items must have `setOutputMarkupId` set to `true`
+ * newly added items will be added at the end of the repeater's parent (the Wicket parent). If there is some HTML between the repeater and the end of the parent, you'll probably want to wrap your repeater in an `WebMarkupContainer`.
+ * only some classes that implement `IRefreshableOnDemandRepeater` allow to detect removed elements, so only these will see their removed items removed from the HTML. `RepeatingView` and its subclasses, in particular, will not have their removed elements removed from the HTML.
+ 
+
 # ~~`AbstractGenericItemListPanel`~~ and ~~`GenericPortfolioPanel`~~ (don't use this)
 
 These classes should not be used anymore. Anything you can do with a `GenericPortfolioPanel`, you can also do it with a `DataTableBuilder` or (worst case) with `RefreshingView`s.
