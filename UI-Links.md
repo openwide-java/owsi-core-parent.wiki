@@ -304,7 +304,7 @@ See OWSI-Core's tests, in particular the test methods in `fr.openwide.core.test.
 
 ## EmailLink
 
-This is a `mailto:` link that automatically defines its body to the email it points to.
+`EmailLink`s is a `mailto:` link that automatically defines its body as the email it points to.
 
 ```java
 IModel<String> emailModel = /* ... */
