@@ -37,6 +37,9 @@ Internal changes
   * `HistoryValue.getEntityReference()` became `HistoryValue.getReference()`
   * This could cause column name changes in your schema
   * See https://github.com/openwide-java/owsi-core-parent/commit/33173617a905bdb110ee840acdad46fd20127b7f for details
+ * There's been some changes around notification descriptors in order to allow for applications to define user-specific context (`fr.openwide.core.spring.notification.model.INotificationContentDescriptor.withContext(INotificationRecipient)`). Thus:
+  * You're encouraged to use `NotificationContentDescriptors.explicit("defaultSubject", "defaultTextBody", "defaultHtmlBody")` as your default descriptor in your `EmptyNotificationContentDescriptorFactoryImpl`.
+  * Your notification content descriptor factories should not have a generic return type anymore, they should simply return `INotificationContentDescriptor`. Check out `NotificationDemoPage` and `ConsoleNotificationDemoIndexPage` from the basic application and use similar code in your own `NotificationDemoPage` and `ConsoleNotificationDemoIndexPage` in order to not depend on `IWicketNotificationDescriptor` anymore.
 
 ## Security
 
