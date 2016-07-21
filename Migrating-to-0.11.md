@@ -184,6 +184,8 @@ This case is not tested yet and is **not recommended**. Please, as much as possi
 
 Get the latest version of both `CoreConfigurer` and `AbstractParameterServiceImpl` (+ `IAbstractParameterService`) from the previous version of OWSI-Core and bring back all methods and attributes needed in your own `YourAppConfigurer` and `ParameterServiceImpl` (+ `IParameterService`).
 
+Also, in `YourAppCorePropertyConfig`, make sure the `mutablePropertyDao` method returns a `IParameterDao` and not simply a `IMutablePropertyDao`.
+
 ### 2nd (better) option: migrating to PropertyService
 
 See [[PropertyService]]
