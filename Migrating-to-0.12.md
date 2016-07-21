@@ -25,6 +25,12 @@ External changes (libraries)
 ## Spring & Spring Security
 
  * change the `-4.0.xsd` schema to `-4.1.xsd` (Spring Security namespaces)
+
+## Wicket
+
+ * It seems like Wicket changed the implementation of URL mapping. There isn't many side effects, but one of them is the following: if you have mounted your two-parameter page twice, once with a trailing "/${param1}/" and once with a trailing "/${param1}/#{param2}", then Wicket will fail miserably and perform infinite redirections.
+   * That's why it is now recommended, **for every page whose URL ends with a path parameter**, to mount the page with **no trailing slash**. Then the case mentioned above will work as a charm, and this will have the added benefit of allowing clients to use both versions of the URL: with or without a trailing slash.
+   * Please note that if you skip the trailing slash for a page whose URL **does not** end with a path parameter, then Wicket will not allow accessing this page with a trailing slash (which is probably a bug). So **do not do this for pages whose URL does not end with a path parameter**.
  
 Internal changes
 ===
