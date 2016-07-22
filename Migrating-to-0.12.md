@@ -46,6 +46,7 @@ Internal changes
  * There's been some changes around notification descriptors in order to allow for applications to define user-specific context (`fr.openwide.core.spring.notification.model.INotificationContentDescriptor.withContext(INotificationRecipient)`). Thus:
   * You're encouraged to use `NotificationContentDescriptors.explicit("defaultSubject", "defaultTextBody", "defaultHtmlBody")` as your default descriptor in your `EmptyNotificationContentDescriptorFactoryImpl`.
   * Your notification content descriptor factories should not have a generic return type anymore, they should simply return `INotificationContentDescriptor`. Check out `NotificationDemoPage` and `ConsoleNotificationDemoIndexPage` from the basic application and use similar code in your own `NotificationDemoPage` and `ConsoleNotificationDemoIndexPage` in order to not depend on `IWicketNotificationDescriptor` anymore.
+ * JPAModelGen support is dropped in IGenericEntityDao/GenericEntityDaoImpl (*ByField) ; queries should be written with QueryDSL API, or compatibility layer may be extracted from GenericEntityDaoImpl 0.11. 
 
 ## Security
 
