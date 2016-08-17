@@ -172,3 +172,9 @@ In order for your application to continue to work properly:
   ```
 
   It will try its best to convert most uses of `new LinkDescriptorBuilder` to `LinkDescriptorBuilder.start()`, converting early target definitions to late target definitions in the process. It should leave compilation errors wherever the conversion was not easy enough, so you can detect the places where you should edit code manually.
+
+Ajax confirm link builder
+===
+
+ * `Ajax confirm link builder`: Ajax confirm link builder is now « form submit » aware ; current AjaxSubmitLink may be rewritten with `AjaxConfirmLink.build().[...].submit(form)`. AjaxSubmitLink still available. 
+ * `Confirm link builder`: introduced `ConfirmLink.build()` builder. Unified syntax with ajax confirm link and ajax confirm submit. Confirm submit not supported (it was already a missing functionnality).
