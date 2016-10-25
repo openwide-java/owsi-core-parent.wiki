@@ -7,7 +7,7 @@ A classical case which can be treated with this feature is the following:
 1. Iterate over rows in a sheet.
 2. For each row, get data from some columns and check its consistency.
 3. Save each row as an element of a table in your database (or in a collection, etc.).
-4. At the end of the treatment, commit the transaction is no error occurs or rollback all changes if so.
+4. At the end of the treatment, commit the transaction if no error occurs or rollback all changes if so.
 
 The main benefit of it is to trace all errors / warnings in a unique run. It avoids a boring couple of "run - error on line 84 - run again - error on line 123 - etc.".
 
