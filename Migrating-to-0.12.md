@@ -176,3 +176,8 @@ In order for your application to continue to work properly:
  * **Ajax confirm link builder**: Ajax confirm link builder is now « form submit » aware ; current AjaxSubmitLink may be rewritten with `AjaxConfirmLink.build().[...].submit(form)`. AjaxSubmitLink still available. 
  * **Confirm link builder**: introduced `ConfirmLink.build()` builder. Unified syntax with ajax confirm link and ajax confirm submit. Confirm submit not supported (it was already a missing functionnality).
  * **Confirm link**: introduced custom styles for yes / no buttons. Default values constructors were added to enable back-compatibility.
+ * **Condition and behavior**: EnclosureBehavior and PlaceholderBehavior are
+deprecated and replaced by behavior generation's methods on `Condition`
+object. This pattern allows to use more easily and consistently any `Condition`
+to control component's visibility or enabled property. More documentation on
+this pattern and the way to rewrite your code [[UI Placeholder and Enclosure]]
