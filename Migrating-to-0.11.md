@@ -236,6 +236,7 @@ SecurityPasswordRules
 Configuration
 ===
 
+ * Ensure to give a value to notification.mail.recipientsFiltered property (true or false). If true, mail's recipients are replaced by notification.test.emails property's content
  * Replace this : `hibernate.search.analyzer=org.hibernate.search.util.impl.PassThroughAnalyzer` with this `hibernate.search.analyzer=org.apache.lucene.analysis.core.KeywordAnalyzer`
  * The content of configuration-private.properties should be:
 
